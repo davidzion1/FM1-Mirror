@@ -1,75 +1,91 @@
-# FM-1 Screen Mirror: Anleitung
+# FM-1 Mirror: Anleitung
 
-Der Bildschirm des M-VAVE FM-1 groß auf iPhone oder iPad, über Bluetooth oder USB-C.
+FM-1 Mirror zeigt den Bildschirm des M-VAVE FM-1 groß auf deinem iPhone oder iPad, kabellos per Bluetooth oder per
+USB-C-Kabel.
 
-Das FM-1 schickt sein Bild nur mit einer Firmware, die das kann. Diese Anleitung nutzt **M-VAVEs Open-Firmware mit dem
-Zusatz „Big Screen“**. Nur sie schickt das Bild auch über **Bluetooth**.
+Damit das funktioniert, muss das FM-1 sein Bild nach außen senden. Das kann nicht jede Firmware. Diese Anleitung
+verwendet **M-VAVEs Open-Firmware mit der Erweiterung „Big Screen“**. Nur mit ihr kommt das Bild auch über
+**Bluetooth**.
 
-Andere Firmwares mit Big Screen (z. B. SLOOP, Melodee) oder mit dem fm1-base-Mirror (z. B. LOOM-8) funktionieren
-über **USB-C**. Die App erkennt selbst, welche Art von Bild kommt.
+Andere Firmwares mit Big Screen (z. B. SLOOP oder Melodee) oder mit dem fm1-base-Mirror (z. B. LOOM-8) funktionieren
+über **USB-C**. Welche Art von Bild ankommt, erkennt die App selbst.
 
-## 1. Open-Firmware aufspielen (Mac oder PC, Chrome oder Edge)
+## 1. Open-Firmware installieren (am Mac oder PC, mit Chrome oder Edge)
 
-Hat dein FM-1 schon M-VAVEs Open-Firmware, weiter mit Schritt 2.
+Läuft auf deinem FM-1 bereits M-VAVEs Open-Firmware, kannst du direkt mit Schritt 2 weitermachen.
 
-1. FM-1 laden und direkt per USB-**Daten**kabel an den Computer anschließen (kein Hub).
-2. [FM1 Workbench](https://open.m-vave.com/fm1-workbench) öffnen, **Device update**.
-3. **Recovery & force update** aufklappen, **Force flash (migrate from other firmware)** anhaken.
-4. **Connect device**, **I have backed up…** anhaken, **Force flash**. MIDI-Zugriff erlauben.
-5. Etwa zwei Minuten warten, das FM-1 startet von selbst neu.
+1. Das FM-1 aufladen, einschalten und direkt mit einem USB-**Daten**kabel an den Computer anschließen, also nicht über
+   einen Hub. Reine Ladekabel übertragen keine Daten.
+2. Die [FM1 Workbench](https://open.m-vave.com/fm1-workbench) öffnen und **Device update** wählen.
+3. **Recovery & force update** aufklappen und **Force flash (migrate from other firmware)** anhaken.
+4. Auf **Connect device** klicken, **I have backed up…** anhaken und **Force flash** klicken. Den Zugriff auf
+   MIDI-Geräte erlauben, wenn der Browser danach fragt.
+5. Etwa zwei Minuten warten. Das FM-1 startet danach von selbst neu.
 
-Dabei werden die Sounds des FM-1 durch M-VAVEs Werkssounds ersetzt. Eigene Sounds vorher sichern, z. B. im Reiter
-**Projects & sounds** der Workbench. Andere Firmwares haben teils eigene Wege zur Sicherung: siehe deren Anleitung.
+Dabei werden die Sounds auf dem FM-1 durch M-VAVEs Werkssounds ersetzt. Sichere eigene Sounds vorher, zum Beispiel im
+Reiter **Projects & sounds** der Workbench. Manche Firmwares bieten eigene Wege zur Sicherung, siehe deren Anleitung.
 
-## 2. Big Screen dazu (Computer-App „FM-1 Big Screen“)
+Bricht das Update mit „Update incomplete“ ab und startet das FM-1 wieder mit der alten Firmware, spiele zuerst die
+offizielle M-VAVE-Firmware V15 zurück (siehe [Zurück zur Original-Firmware](#zurück-zur-original-firmware)) und
+wiederhole danach diesen Schritt. Das betrifft vor allem neuere FM-1 mit M-VAVE-Logo.
 
-1. [FM-1 Big Screen](https://github.com/pfkellogg/fm1-mirror#download) für Mac, Windows oder Linux laden und öffnen.
-2. FM-1 per USB angeschlossen lassen, **Install Big Screen…** › **Install now**. Ein bis zwei Minuten, dann startet
-   das FM-1 neu.
+## 2. Big Screen hinzufügen (Computer-App „FM-1 Big Screen“)
 
-## 3. Spiegeln über Bluetooth
+1. [FM-1 Big Screen](https://github.com/pfkellogg/fm1-mirror#download) für Mac, Windows oder Linux herunterladen und
+   öffnen.
+2. Das FM-1 bleibt per USB angeschlossen. Auf **Install Big Screen…** und dann **Install now** klicken. Nach ein bis
+   zwei Minuten startet das FM-1 neu.
 
-1. Am FM-1: **HOME** halten und **GLO** drücken. **K1 BLUETOOTH** auf **ON**, **K3 BLE ROLE** auf **DEVICE**.
-   Es zeigt „WAITING FOR DEVICE“.
-2. In der App oben auf das Funk-Symbol tippen, **FM1 Community_BLE** antippen, bis „Connected“ dasteht, **Fertig**.
-3. Die App spiegelt von selbst. Ein Tipp aufs Bild blendet alles andere aus.
+## 3. App installieren
 
-Das FM-1 nimmt nur **eine** Bluetooth-Verbindung an. Andere Apps, die per Bluetooth mit ihm verbunden sind, vorher
-schließen.
+FM-1 Mirror aus dem App Store auf iPhone oder iPad laden. Die App ist kostenlos.
 
-Über Bluetooth kommt das Bild etwa **eine halbe Sekunde verzögert** an, auch auf dem Display des FM-1. Das ist kein
-Fehler: Bluetooth-MIDI ist für kurze Steuerbefehle gebaut und überträgt Bilddaten nur langsam. Der Ton ist davon nicht
-betroffen. Wer beim Spielen oder Programmieren ein Bild ohne Verzögerung braucht, verbindet per USB-C.
+## 4. Über Bluetooth spiegeln
 
-## Spiegeln über USB-C
+1. Am FM-1 **HOME** gedrückt halten und **GLO** drücken. Mit **K1** Bluetooth auf **ON** stellen, mit **K3** die
+   BLE-Rolle auf **DEVICE**. Das FM-1 zeigt dann „WAITING FOR DEVICE“.
+2. In der App oben auf das Funk-Symbol tippen. In der Liste **FM1 Community_BLE** antippen und warten, bis „Connected“
+   erscheint. Dann auf **Fertig** tippen.
+3. Die App beginnt von selbst zu spiegeln. Ein Tipp auf das Bild blendet alles andere aus, ein zweiter Tipp holt es
+   zurück.
 
-FM-1 mit einem USB-C-Kabel an iPhone oder iPad anschließen (bei Lightning: Apples Kamera-Adapter). Die App spiegelt
-von selbst, ohne Koppeln.
+Das FM-1 nimmt immer nur **eine** Bluetooth-Verbindung an. Schließe deshalb andere Apps, die gerade per Bluetooth mit
+ihm verbunden sind.
 
-## In der App
+Über Bluetooth kommt das Bild etwa **eine halbe Sekunde verzögert** an, auch auf dem Display des FM-1 selbst. Das ist
+kein Fehler: Bluetooth-MIDI ist für kurze Steuerbefehle gedacht und überträgt Bilddaten nur langsam. Der Ton ist davon
+nicht betroffen. Brauchst du beim Spielen oder Programmieren ein Bild ohne Verzögerung, verbinde per USB-C.
 
-- **Darstellung** (Halbkreis-Symbol): Farbe, Helle Farben, Gelb auf Schwarz, Weiß auf Schwarz, Schwarz auf Weiß.
-- **Akkorde** (Tasten-Symbol): Akkord- und Tonleiter-Hilfe ein und aus.
-- **Demo**: ein aufgezeichneter Bildschirm, ganz ohne FM-1.
+## Über USB-C spiegeln
+
+Das FM-1 mit einem USB-C-Kabel an iPhone oder iPad anschließen. Bei Geräten mit Lightning-Anschluss brauchst du
+Apples Lightning-auf-USB-Kamera-Adapter. Die App beginnt von selbst zu spiegeln, Koppeln ist nicht nötig.
+
+## Funktionen der App
+
+- **Darstellung** (Halbkreis-Symbol): Farbe, Helle Farben, Gelb auf Schwarz, Weiß auf Schwarz oder Schwarz auf Weiß.
+- **Akkorde** (Tasten-Symbol): blendet die Akkord- und Tonleiter-Hilfe ein oder aus.
+- **Demo**: zeigt einen aufgezeichneten Bildschirm, ganz ohne FM-1.
 - **Stopp** beendet das Spiegeln, bis das FM-1 neu verbunden oder die App neu geöffnet wird.
-- In der Statuszeile steht der Name des gerade gespielten Sounds (bei Firmwares, die ihn schicken).
+- In der Statuszeile steht der Name des gerade gespielten Sounds, sofern die Firmware ihn mitschickt.
+- Solange die App spiegelt, bleibt der Bildschirm des iPhones an.
 
 ## Wenn kein Bild kommt
 
-- **„Vom FM-1 kommt nichts zurück“**: Die Firmware hat keinen Bildschirm-Mirror. Schritte 1 und 2 durchgehen.
-- **FM-1 erscheint nicht unter Bluetooth**: Bluetooth am FM-1 eingeschaltet (Schritt 3.1)? Läuft eine Firmware ohne
-  Bluetooth-MIDI? Dann per USB-C verbinden.
-- **Bluetooth verbindet nicht (vor allem nach einem Firmware-Wechsel)**: FM-1 aus- und wieder einschalten, in der App
-  über das Bluetooth-Symbol neu koppeln und danach oben im Gerätemenü **FM1 Community_BLE** auswählen.
-- **Bild bleibt stehen**: **Neu laden** antippen.
+- **„Vom FM-1 kommt nichts zurück“**: Die Firmware sendet kein Bild. Gehe die Schritte 1 und 2 durch.
+- **Das FM-1 erscheint nicht in der Bluetooth-Liste**: Ist Bluetooth am FM-1 eingeschaltet (Schritt 4.1)? Läuft eine
+  Firmware ohne Bluetooth-MIDI, verbinde per USB-C.
+- **Bluetooth verbindet nicht, vor allem nach einem Firmware-Wechsel**: Das FM-1 aus- und wieder einschalten, in der
+  App über das Funk-Symbol neu koppeln und danach oben im Gerätemenü **FM1 Community_BLE** auswählen.
+- **Das Bild bleibt stehen**: auf **Neu laden** tippen.
 
 ## Zurück zur Original-Firmware
 
-Über die [FM1 Workbench](https://open.m-vave.com/fm1-workbench): **Device update** › **Recovery & force update** ›
-**Restore original V15**. Das bringt auch die 128 Werkssounds zurück.
+In der [FM1 Workbench](https://open.m-vave.com/fm1-workbench) **Device update** öffnen, dann **Recovery & force
+update** und **Restore original V15**. Damit sind auch die 128 Werkssounds wieder da.
 
 ## Herkunft
 
-Die App beruht auf [davidpryan/FM1Mirror](https://github.com/davidpryan/FM1Mirror) (MPL-2.0), ergänzt um das
+Die App beruht auf [davidpryan/FM1Mirror](https://github.com/davidpryan/FM1Mirror) (MPL-2.0). Dazugekommen sind das
 Big-Screen-Protokoll von [pfkellogg](https://github.com/pfkellogg/fm1-mirror-bluetooth) (MIT), Bluetooth-MIDI und die
-Darstellungsarten. M-VAVE und FM-1 sind Namen von M-VAVE; diese App ist kein Produkt von M-VAVE.
+Darstellungsarten. M-VAVE und FM-1 sind Namen von M-VAVE. Diese App ist kein Produkt von M-VAVE.
