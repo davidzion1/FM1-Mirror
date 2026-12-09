@@ -24,9 +24,11 @@ If your FM-1 already runs M-VAVE's Open firmware, skip ahead to step 2.
 This replaces the sounds on the FM-1 with M-VAVE's factory sounds. Back up your own sounds first, for example in the
 Workbench's **Projects & sounds** tab. Some firmwares have their own backup method; see their instructions.
 
-If the update stops with "Update incomplete" and the FM-1 starts up with its old firmware again, first restore the
-official M-VAVE firmware V15 (see [Back to the original firmware](#back-to-the-original-firmware)), then repeat this
-step. This mainly affects newer FM-1 units with the M-VAVE logo.
+**Newer FM-1 units (with the M-VAVE logo):** they have a different memory chip. On these, the force flash often stops
+with "Update incomplete" and the FM-1 starts up with its old firmware again. In that case, first install the official
+M-VAVE firmware with **Back to official V15** at [The Firmware Hub](https://thefirmwarehub.com/#official) (also in the
+browser, with Chrome or Edge). Then repeat the force flash in the Workbench. The Workbench will offer version V14; that
+is correct, because the Open firmware has its own version numbers.
 
 ## 2. Add Big Screen (the computer app "FM-1 Big Screen")
 
@@ -80,6 +82,9 @@ to USB Camera Adapter. The app starts mirroring on its own; no pairing is needed
 
 In the [FM1 Workbench](https://open.m-vave.com/fm1-workbench), open **Device update**, then **Recovery & force update**
 and **Restore original V15**. This also brings back the 128 factory sounds.
+
+If that doesn't work, especially on newer FM-1 units with the M-VAVE logo, use **Back to official V15** at
+[The Firmware Hub](https://thefirmwarehub.com/#official).
 
 ## Credits
 

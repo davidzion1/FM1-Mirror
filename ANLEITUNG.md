@@ -25,9 +25,11 @@ Läuft auf deinem FM-1 bereits M-VAVEs Open-Firmware, kannst du direkt mit Schri
 Dabei werden die Sounds auf dem FM-1 durch M-VAVEs Werkssounds ersetzt. Sichere eigene Sounds vorher, zum Beispiel im
 Reiter **Projects & sounds** der Workbench. Manche Firmwares bieten eigene Wege zur Sicherung, siehe deren Anleitung.
 
-Bricht das Update mit „Update incomplete“ ab und startet das FM-1 wieder mit der alten Firmware, spiele zuerst die
-offizielle M-VAVE-Firmware V15 zurück (siehe [Zurück zur Original-Firmware](#zurück-zur-original-firmware)) und
-wiederhole danach diesen Schritt. Das betrifft vor allem neuere FM-1 mit M-VAVE-Logo.
+**Neuere FM-1 (mit M-VAVE-Logo):** Sie haben einen anderen Speicherchip. Bei ihnen bricht der Force flash oft mit
+„Update incomplete“ ab, und das FM-1 startet wieder mit der alten Firmware. Spiele in diesem Fall zuerst bei
+[The Firmware Hub](https://thefirmwarehub.com/#official) mit **Back to official V15** die offizielle M-VAVE-Firmware
+auf (ebenfalls im Browser, mit Chrome oder Edge). Danach den Force flash in der Workbench wiederholen. Die Workbench
+schlägt dabei Version V14 vor; das ist richtig, denn die Open-Firmware hat eine eigene Versionsnummer.
 
 ## 2. Big Screen hinzufügen (Computer-App „FM-1 Big Screen“)
 
@@ -83,6 +85,9 @@ Apples Lightning-auf-USB-Kamera-Adapter. Die App beginnt von selbst zu spiegeln,
 
 In der [FM1 Workbench](https://open.m-vave.com/fm1-workbench) **Device update** öffnen, dann **Recovery & force
 update** und **Restore original V15**. Damit sind auch die 128 Werkssounds wieder da.
+
+Klappt das nicht, vor allem bei neueren FM-1 mit M-VAVE-Logo, nimm **Back to official V15** bei
+[The Firmware Hub](https://thefirmwarehub.com/#official).
 
 ## Herkunft
 
