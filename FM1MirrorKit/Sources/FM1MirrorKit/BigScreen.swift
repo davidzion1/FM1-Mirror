@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
+// NOTE: the hello constants and the row decoding below match Sources/Codec.swift of pfkellogg/fm1-mirror-ios,
+// Copyright (C) 2026 Patrick F. Kellogg (AIKellogg), GPL-3.0-or-later. The licence of this file is being clarified
+// with its author; see README.
 // The second screen protocol: "FM-1 Big Screen" (pfkellogg/fm1_open screen_mirror, MIT), built into
 // Skiff + Big Screen, SLOOP, Melodee, ChoralRoot, JIANT and M-VAVE's Open firmware + Big Screen. The latter answers
 // over Bluetooth MIDI too.

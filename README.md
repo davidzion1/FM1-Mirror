@@ -67,8 +67,11 @@ Copyright (C) 2026 davidzion1, under the same licence. The first demo is a recor
 [LOOM-8](https://github.com/charlesvestal/fm1-loom) (MPL-2.0).
 
 **Big Screen** is the original work of Patrick ([pfkellogg](https://github.com/pfkellogg)): [FM-1 Big Screen](https://aikellogg.com), the project that
-created the Big Screen protocol and its apps for Mac, Windows, Linux, Android and iOS. This app is an independent
-client of that protocol: its Swift code was written from the protocol as documented on the firmware side
-(fm1_open `screen_mirror`, MIT) and contains no code from the FM-1 Big Screen apps.
+created the Big Screen protocol and its apps for Mac, Windows, Linux, Android and iOS.
+
+Note: parts of `FM1MirrorKit/Sources/FM1MirrorKit/BigScreen.swift` (the hello constants and the row decoding) match
+`Sources/Codec.swift` of [pfkellogg/fm1-mirror-ios](https://github.com/pfkellogg/fm1-mirror-ios), Copyright (C) 2026
+Patrick F. Kellogg, GPL-3.0-or-later. An earlier version of this README wrongly said otherwise. The licence of that
+file is being clarified with its author.
 
 M-VAVE and FM-1 are names of their owner, used here only to say which device the app works with.
