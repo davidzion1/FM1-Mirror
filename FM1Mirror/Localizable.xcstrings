@@ -1,0 +1,806 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@  (%@ at the bottom)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@  (%2$@ im Bass)"
+          }
+        }
+      }
+    },
+    "%@ (input only)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (nur Eingang)"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld frames · %lld gaps · %lld bad": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld Frames · %2$lld Lücken · %3$lld defekt"
+          }
+        }
+      }
+    },
+    "+%lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld"
+          }
+        }
+      }
+    },
+    "1. Hold HOME and press GLO: the BLUETOOTH page.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. HOME gedrückt halten und GLO drücken: die BLUETOOTH-Seite."
+          }
+        }
+      }
+    },
+    "1st": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Umk."
+          }
+        }
+      }
+    },
+    "2. Turn K1 BLUETOOTH to ON and K3 BLE ROLE to DEVICE.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. K1 BLUETOOTH auf ON, K3 BLE ROLE auf DEVICE."
+          }
+        }
+      }
+    },
+    "2nd": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Umk."
+          }
+        }
+      }
+    },
+    "3. Below, tap “FM1 Community_BLE” until it says “Connected”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Unten „FM1 Community_BLE“ antippen, bis „Connected“ dasteht."
+          }
+        }
+      }
+    },
+    "3rd": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Umk."
+          }
+        }
+      }
+    },
+    "4. Tap “Done”: the app then mirrors by itself.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4. „Fertig“ antippen: Die App spiegelt dann von selbst."
+          }
+        }
+      }
+    },
+    "7ths": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Septimen"
+          }
+        }
+      }
+    },
+    "A five- or six-note scale has no stacked-third chords: pick a seven-note scale.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Tonleiter mit fünf oder sechs Tönen hat keine Terzschichtungs-Akkorde: wähle eine siebentönige."
+          }
+        }
+      }
+    },
+    "Asking for the screen…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frage den Bildschirm an …"
+          }
+        }
+      }
+    },
+    "Black on white": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwarz auf Weiß"
+          }
+        }
+      }
+    },
+    "Bluetooth": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth"
+          }
+        }
+      }
+    },
+    "Bluetooth MIDI": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth-MIDI"
+          }
+        }
+      }
+    },
+    "Bright color": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helle Farben"
+          }
+        }
+      }
+    },
+    "Centre": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitte"
+          }
+        }
+      }
+    },
+    "Chord in %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akkord in %@"
+          }
+        }
+      }
+    },
+    "Chords": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akkorde"
+          }
+        }
+      }
+    },
+    "Color": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farbe"
+          }
+        }
+      }
+    },
+    "Demo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo"
+          }
+        }
+      }
+    },
+    "Device": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerät"
+          }
+        }
+      }
+    },
+    "Does not fit the keys at this octave: press OCT− on the FM-1 and set it here too.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passt in dieser Oktave nicht auf die Tasten: am FM-1 OCT− drücken und hier ebenso einstellen."
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        }
+      }
+    },
+    "Hide chords": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akkorde aus"
+          }
+        }
+      }
+    },
+    "Hold these together. Root outlined.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese zusammen halten. Grundton umrandet."
+          }
+        }
+      }
+    },
+    "Key & scale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonart & Tonleiter"
+          }
+        }
+      }
+    },
+    "Keys": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasten"
+          }
+        }
+      }
+    },
+    "Left": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links"
+          }
+        }
+      }
+    },
+    "Look": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darstellung"
+          }
+        }
+      }
+    },
+    "MIDI comes in, but no SysEx: not a mirror.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MIDI kommt an, aber kein SysEx: kein Mirror."
+          }
+        }
+      }
+    },
+    "Mirror": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiegeln"
+          }
+        }
+      }
+    },
+    "Mirroring": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiegelt"
+          }
+        }
+      }
+    },
+    "No %@ within the keys at this octave.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein %@ auf den Tasten in dieser Oktave."
+          }
+        }
+      }
+    },
+    "No FM-1: pair it over Bluetooth or connect it by USB-C": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein FM-1: über Bluetooth koppeln oder per USB-C anschließen"
+          }
+        }
+      }
+    },
+    "No MIDI device with an input and an output. Connect the FM-1 by USB-C or pair it over Bluetooth.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein MIDI-Gerät mit Ein- und Ausgang. FM-1 per USB-C anschließen oder über Bluetooth koppeln."
+          }
+        }
+      }
+    },
+    "No demo recording in the app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Demo-Aufnahme in der App."
+          }
+        }
+      }
+    },
+    "No device": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Gerät"
+          }
+        }
+      }
+    },
+    "Nothing comes back from the FM-1. Is the Open firmware with Big Screen installed?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vom FM-1 kommt nichts zurück. Ist die Open-Firmware mit Big Screen installiert?"
+          }
+        }
+      }
+    },
+    "OCT on the FM-1": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OCT am FM-1"
+          }
+        }
+      }
+    },
+    "Off": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus"
+          }
+        }
+      }
+    },
+    "On the FM-1 (Open firmware + Big Screen):": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am FM-1 (Open-Firmware + Big Screen):"
+          }
+        }
+      }
+    },
+    "One octave from the lowest %@ the keys reach; the pattern repeats above.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Oktave ab dem tiefsten %@ auf den Tasten; darüber wiederholt sich das Muster."
+          }
+        }
+      }
+    },
+    "Ready": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereit"
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu laden"
+          }
+        }
+      }
+    },
+    "Root": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grundst."
+          }
+        }
+      }
+    },
+    "Scale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonleiter"
+          }
+        }
+      }
+    },
+    "Shows or hides connection details": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt oder verbirgt Verbindungsdetails"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopp"
+          }
+        }
+      }
+    },
+    "Stop demo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo stoppen"
+          }
+        }
+      }
+    },
+    "SysEx comes in, but not the mirror's: the firmware probably lacks it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SysEx kommt an, aber nicht vom Mirror: der Firmware fehlt er wohl."
+          }
+        }
+      }
+    },
+    "The FM-1 takes one Bluetooth connection at a time. Firmware without Bluetooth MIDI does not appear here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das FM-1 nimmt nur eine Bluetooth-Verbindung an. Firmwares ohne Bluetooth-MIDI erscheinen hier nicht."
+          }
+        }
+      }
+    },
+    "The connection to the FM-1 is gone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Verbindung zum FM-1 ist weg."
+          }
+        }
+      }
+    },
+    "The top %lld notes would be above the last key: left out, or press OCT−.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die obersten %lld Töne lägen über der letzten Taste: weggelassen, oder OCT− drücken."
+          }
+        }
+      }
+    },
+    "The top note would be above the last key: left out, or press OCT−.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der oberste Ton läge über der letzten Taste: weggelassen, oder OCT− drücken."
+          }
+        }
+      }
+    },
+    "White on black": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiß auf Schwarz"
+          }
+        }
+      }
+    },
+    "Yellow on black": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelb auf Schwarz"
+          }
+        }
+      }
+    },
+    "blues": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blues"
+          }
+        }
+      }
+    },
+    "dorian": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dorisch"
+          }
+        }
+      }
+    },
+    "harmonic minor": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "harmonisches Moll"
+          }
+        }
+      }
+    },
+    "in the scale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in der Tonleiter"
+          }
+        }
+      }
+    },
+    "locrian": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lokrisch"
+          }
+        }
+      }
+    },
+    "lydian": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lydisch"
+          }
+        }
+      }
+    },
+    "major": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dur"
+          }
+        }
+      }
+    },
+    "major pentatonic": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dur-Pentatonik"
+          }
+        }
+      }
+    },
+    "melodic minor": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "melodisches Moll"
+          }
+        }
+      }
+    },
+    "minor pentatonic": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moll-Pentatonik"
+          }
+        }
+      }
+    },
+    "mixolydian": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mixolydisch"
+          }
+        }
+      }
+    },
+    "natural minor": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "natürliches Moll"
+          }
+        }
+      }
+    },
+    "phrygian": {
+      "comment": "Shown from a variable (a look, a chip, a scale name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "phrygisch"
+          }
+        }
+      }
+    },
+    "root": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grundton"
+          }
+        }
+      }
+    },
+    "the chord": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "der Akkord"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

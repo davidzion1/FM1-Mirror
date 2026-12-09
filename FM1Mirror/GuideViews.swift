@@ -23,7 +23,7 @@ struct Chip: View {
     let action: () -> Void
     var body: some View {
         Button(action: action) {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(small ? .caption : .footnote.weight(.semibold)).lineLimit(1).fixedSize()
                 .padding(.vertical, small ? 3 : 5).padding(.horizontal, small ? 6 : 9)
                 .frame(minWidth: 26)
@@ -87,7 +87,7 @@ struct WrapRow<Content: View>: View {
 
 struct PaneTitle: View {
     let text: String
-    var body: some View { Text(text.uppercased()).font(.caption.weight(.bold)).foregroundStyle(GuideColor.dim).kerning(0.5) }
+    var body: some View { Text(text.localizedUppercase).font(.caption.weight(.bold)).foregroundStyle(GuideColor.dim).kerning(0.5) }
 }
 
 /// The 27 keys with their numbers, the scale tinted, the chord lit, the root outlined.
@@ -143,14 +143,14 @@ struct ChordPane: View {
     }
     private var chordContent: some View {
         VStack(alignment: .leading, spacing: 8) {
-            PaneTitle(text: "Chord in \(g.key.name)")
+            PaneTitle(text: String(localized: "Chord in \(g.keyName)"))
             if g.scale.hasDiatonicChords {
                 WrapRow(minWidth: 30) {
                     ForEach(0 ..< 7, id: \.self) { d in
                         Chip(title: g.key.numeral(degree: d, seventh: g.seventh), on: g.degree == d) { g.degree = d }
                     }
                 }
-                HStack(spacing: 6) {
+                WrapRow(minWidth: 30) {                       // (wraps: translated labels are longer)
                     let n = g.chord?.intervals.count ?? 3
                     ForEach(0 ..< n, id: \.self) { i in
                         Chip(title: ["Root", "1st", "2nd", "3rd"][i], on: g.inversion == i, small: true) { g.inversion = i }
@@ -162,7 +162,13 @@ struct ChordPane: View {
                 }
                 if let c = g.chord, let v = g.voicing {
                     Text(c.name(inversion: g.inversion)).font(.title2.weight(.heavy))
-                    Text(c.noteNames + (g.inversion > 0 ? "  (\(NoteName.name((c.root + c.intervals[g.inversion]) % 12)) at the bottom)" : ""))
+                    Group {
+                        if g.inversion > 0 {
+                            Text("\(c.noteNames)  (\(NoteName.name((c.root + c.intervals[g.inversion]) % 12)) at the bottom)")
+                        } else {
+                            Text(verbatim: c.noteNames)
+                        }
+                    }
                         .font(.footnote).foregroundStyle(GuideColor.dim)
                     WrapRow(minWidth: 40) {
                         ForEach(Array(v.notes.enumerated()), id: \.offset) { pair in
@@ -172,7 +178,14 @@ struct ChordPane: View {
                     if !v.fits {
                         Text("Does not fit the keys at this octave: press OCT− on the FM-1 and set it here too.").font(.caption).foregroundStyle(.orange)
                     } else if v.spilled > 0 {
-                        Text("The top \(v.spilled == 1 ? "note" : "\(v.spilled) notes") would be above the last key: left out, or press OCT−.").font(.caption).foregroundStyle(.orange)
+                        Group {
+                            if v.spilled == 1 {
+                                Text("The top note would be above the last key: left out, or press OCT−.")
+                            } else {
+                                Text("The top \(v.spilled) notes would be above the last key: left out, or press OCT−.")
+                            }
+                        }
+                        .font(.caption).foregroundStyle(.orange)
                     }
                     Text("Hold these together. Root outlined.").font(.caption2).foregroundStyle(GuideColor.dim)
                 }
@@ -185,18 +198,28 @@ struct ChordPane: View {
 
 struct KeyScalePane: View {
     @ObservedObject var g: GuideSettings
+
+    private var keysLabel: some View {
+        Text("Keys").font(.caption2).foregroundStyle(GuideColor.dim).fixedSize()
+    }
+
+    private var keysChips: some View {
+        HStack(spacing: 2) {
+            ForEach(KeyboardPlacement.allCases) { p in
+                Chip(title: p.title, on: g.keyboard == p, small: true) { g.keyboard = p }
+            }
+        }
+        .padding(2).background(Color.black, in: RoundedRectangle(cornerRadius: 7))
+        .fixedSize()
+    }
     var body: some View {
         ScrollView(showsIndicators: false) { VStack(alignment: .leading, spacing: 8) {
-            PaneTitle(text: "Key & scale")
-            HStack(spacing: 6) {
-                Text("Keys").font(.caption2).foregroundStyle(GuideColor.dim)
-                HStack(spacing: 2) {
-                    ForEach(KeyboardPlacement.allCases) { p in
-                        Chip(title: p.title, on: g.keyboard == p, small: true) { g.keyboard = p }
-                    }
-                }
-                .padding(2).background(Color.black, in: RoundedRectangle(cornerRadius: 7))
-                .fixedSize()
+            PaneTitle(text: String(localized: "Key & scale"))
+            // (beside each other where the pane is wide enough, the label above the chips where it is not: the
+            // iPhone Duo's inner screen leaves the panes narrow)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 6) { keysLabel; keysChips }
+                VStack(alignment: .leading, spacing: 4) { keysLabel; keysChips }
             }
             WrapRow(minWidth: 34) {
                 ForEach(0 ..< 12, id: \.self) { pc in
@@ -204,7 +227,7 @@ struct KeyScalePane: View {
                 }
             }
             Picker("Scale", selection: Binding(get: { g.scale }, set: { g.scale = $0; if !$0.hasDiatonicChords { g.degree = 0 } })) {
-                ForEach(Scale.allCases) { s in Text(s.rawValue).tag(s) }
+                ForEach(Scale.allCases) { s in Text(LocalizedStringKey(s.rawValue)).tag(s) }
             }
             .pickerStyle(.menu).tint(.white)
             .padding(.horizontal, 6).background(GuideColor.chip, in: RoundedRectangle(cornerRadius: 6))
@@ -214,14 +237,20 @@ struct KeyScalePane: View {
                 Text(g.octave > 0 ? "+\(g.octave)" : "\(g.octave)").font(.footnote.weight(.bold)).monospacedDigit()
                 Chip(title: "+", on: false, small: true) { g.octave = min(2, g.octave + 1) }
             }
-            Text(g.key.name).font(.title2.weight(.heavy))
+            Text(verbatim: g.keyName).font(.title2.weight(.heavy))
             let notes = g.key.scaleNotes(octave: g.octave)
             WrapRow(minWidth: 40) {
                 ForEach(notes, id: \.self) { n in
                     KeyChip(key: FM1Keyboard.key(forNote: n, octave: g.octave), note: n, isRoot: n % 12 == g.tonic)
                 }
             }
-            Text(notes.isEmpty ? "No \(NoteName.name(g.tonic)) within the keys at this octave." : "One octave from the lowest \(NoteName.name(g.tonic)) the keys reach; the pattern repeats above.")
+            Group {
+                if notes.isEmpty {
+                    Text("No \(NoteName.name(g.tonic)) within the keys at this octave.")
+                } else {
+                    Text("One octave from the lowest \(NoteName.name(g.tonic)) the keys reach; the pattern repeats above.")
+                }
+            }
                 .font(.caption2).foregroundStyle(GuideColor.dim)
         }.frame(maxWidth: .infinity, alignment: .leading) }
         .padding(10)

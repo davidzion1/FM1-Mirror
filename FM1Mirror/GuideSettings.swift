@@ -13,6 +13,9 @@ enum KeyboardPlacement: String, CaseIterable, Identifiable {
 @MainActor
 final class GuideSettings: ObservableObject {
     @AppStorage("guide.shown") var shown = true
+
+    /// "C major", "A natural minor": the key with its scale in the iPhone's language.
+    var keyName: String { NoteName.name(tonic) + " " + String(localized: String.LocalizationValue(scale.rawValue)) }
     @AppStorage("guide.tonic") var tonic = 0
     @AppStorage("guide.scale") var scaleRaw = Scale.major.rawValue
     @AppStorage("guide.octave") var octave = 0

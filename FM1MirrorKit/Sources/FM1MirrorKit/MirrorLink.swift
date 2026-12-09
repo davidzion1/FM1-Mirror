@@ -148,7 +148,8 @@ public final class MirrorLink {
             var list = MIDIEventList()
             let packet = MIDIEventListInit(&list, ._1_0)
             let chunk = Array(words[i ..< i + n])
-            let added = chunk.withUnsafeBufferPointer { MIDIEventListAdd(&list, MemoryLayout<MIDIEventList>.size, packet, 0, n, $0.baseAddress!) }
+            // (typed optional: newer SDKs mark the result non-null, older ones return NULL when full)
+            let added: UnsafeMutablePointer<MIDIEventPacket>? = chunk.withUnsafeBufferPointer { MIDIEventListAdd(&list, MemoryLayout<MIDIEventList>.size, packet, 0, n, $0.baseAddress!) }
             if added == nil { status = OSStatus(kMIDIMessageSendErr); break }
             let st = MIDISendEventList(outPort, dest, &list)
             if st != noErr { status = st; break }

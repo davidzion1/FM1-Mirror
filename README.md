@@ -1,73 +1,69 @@
 # FM-1 Mirror for iPhone and iPad
 
-The M-VAVE FM-1's screen, live on an iPhone or iPad over USB-C, from any firmware built on
-[fm1-base](https://github.com/charlesvestal/fm1-base) with the mirror in it ([LOOM-8](https://github.com/charlesvestal/fm1-loom)
-among them). The FM-1 streams its 240 x 240 screen as SysEx over class-compliant USB MIDI, which iOS speaks natively;
-this app asks for it (Core MIDI), decodes it and draws it as large as the display allows. Tap the picture to hide
-everything else.
+The M-VAVE FM-1's screen, live and large on an iPhone or iPad: over a USB-C cable or over Bluetooth MIDI. Made for
+anyone who finds the FM-1's 240 x 240 display too small. Optimised for the foldable iPhone Duo (closed, open and
+tent mode). The app is in English and German and follows the device's language.
 
-No browser on iOS has Web MIDI, which is what fm1-base's own mirror page needs, so a native app is the way.
+An independent app: not made by, endorsed by or affiliated with M-VAVE.
 
-## Use
+**Setting up the FM-1 and using the app:** [GUIDE.md](GUIDE.md) (English) · [ANLEITUNG.md](ANLEITUNG.md) (Deutsch)
 
-1. Connect the FM-1 to the iPhone or iPad by a USB-C to USB-C cable (a Lightning model: Apple's camera adapter). The
-   FM-1's USB PORT must be "computer", its power-on default (LOOM-8: Setup), not "MIDI host".
-2. Open the app: the FM-1 is picked when its name says so ("LOOM-8 FM-1", "FM-1 Midi", "ChoralRoot FM-1", "Felucca");
-   any other MIDI device with an input and an output can be picked from the menu.
-3. Mirror. The whole screen comes first, then only what changes. The music comes first on the FM-1: a busy screen
-   may skip a frame, which the app notices (a gap in the sequence) and asks for the screen again.
-4. Tap the picture for a clean full-screen view; tap again for the controls. Rotate as you like.
+**Privacy:** the app collects no data. [Privacy policy](docs/privacy.md)
 
-Demo (no FM-1 around): the Demo button plays a recorded LOOM-8 session; `--demo` as a launch argument starts it at once
-(simulators, screenshots).
+**Questions and problems:** [open an issue](https://github.com/davidzion1/FM1-Mirror/issues)
 
-## The chord guide
+## What it needs
 
-Beside the mirror (landscape) or under it (portrait), for anyone who forgets which keys make which chord:
+- An FM-1 running M-VAVE's Open firmware with **Big Screen** (the guide shows how to install both). Firmwares built
+  on [fm1-base](https://github.com/charlesvestal/fm1-base) with its mirror, such as
+  [LOOM-8](https://github.com/charlesvestal/fm1-loom), work over USB-C as well.
+- An iPhone or iPad with iOS 17 or later.
 
-- **Key & scale** (right): a tonic, a scale (major, the minors, the modes, the pentatonics, blues), and the FM-1's OCT
-  as you have set it (LOOM-8 does not report it). It lists one octave of the scale from the lowest tonic the keys reach,
-  each note as a key: LOOM-8's own numbers, white 1 to 16 and black 1 to 11 from F3, with the note name under it.
-- **Chord in the key** (left): the seven chords of that key as roman numerals (lower case minor, ° diminished), a
-  7ths switch and the inversions. It names the chord (a slash chord when inverted), lists its notes, and shows the keys
-  to hold, root outlined, from the lowest bass the keys reach; it says when a chord would run past the last key.
-- **The keyboard strip**: the 27 keys with their numbers, the scale tinted, the chord lit. Keys off, Centre (under the
-  screen; in portrait the panes move down and the screen keeps its width) or Left (at the bottom of the chord pane, so
-  the screen keeps its size in landscape too).
+## What it does
 
-Hide guide in the toolbar gives the plain mirror back. Every choice is remembered. The music lives in
-`FM1MirrorKit/Sources/FM1MirrorKit/ChordGuide.swift` (`FM1Keyboard`, `MusicalKey`, `Chord`, `Voicing`), tested in
-`ChordGuideTests.swift`. For a look at a chosen state in a simulator, the settings take launch arguments, e.g.
-`-guide.keyboard centre -guide.degree 5 -guide.inversion 1 -guide.seventh 1`. The design was prototyped in
-`prototype/index.html`.
+- Mirrors the FM-1's screen, starting by itself when an FM-1 is plugged in or paired, also after the app was opened.
+  Tap the picture for a clean full-screen view; tap again for the controls.
+- Shows the sound playing, as Big Screen reports it, and five looks (colour, bright, yellow, white or inverted).
+- Keeps the screen awake while mirroring.
+- A chord guide beside or under the picture: a key and scale, the key's chords as roman numerals with inversions and
+  7ths, and the FM-1 keys to hold.
+- A demo (no FM-1 needed) that plays a recorded session.
+
+Over Bluetooth the picture arrives about half a second late: Bluetooth MIDI carries picture data only slowly. Over
+the cable there is no delay.
 
 ## Build
 
-Xcode 26 or later. Open `FM1Mirror.xcodeproj`, set your team under Signing, pick your iPhone and run. The project is a
-synchronized folder (`FM1Mirror/`) plus the local package `FM1MirrorKit/`.
+Xcode 26 or later. Open `FM1Mirror.xcodeproj`, set your team under Signing & Capabilities, pick your iPhone and run.
+The project is a synchronized folder (`FM1Mirror/`) plus the local package `FM1MirrorKit/`.
 
-- `FM1MirrorKit/` holds the wire format and the decoder with no UI and no Core MIDI: `swift test` in that folder runs
-  its tests on the Mac, among them the whole recorded stream (`Tests/.../Fixtures/mirror.syx`, made by LOOM-8's
-  simulator) decoded and compared pixel for pixel with fm1-base's Python decoder (`oracle.rgb565`, from
-  `tools/fm1_mirror.py`).
-- The simulator: `xcodebuild -project FM1Mirror.xcodeproj -scheme FM1Mirror -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build`,
-  then `xcrun simctl install booted <the app>` and `xcrun simctl launch booted com.davidpryan.FM1Mirror --demo`.
-  Core MIDI in the simulator sees the Mac's MIDI devices, so an FM-1 plugged into the Mac can be mirrored there too.
+- `FM1MirrorKit/` holds the wire formats and the decoders with no UI and no Core MIDI: `swift test` in that folder runs
+  its tests on the Mac, among them a whole recorded stream decoded and compared pixel for pixel with fm1-base's Python
+  decoder, and Big Screen rows encoded the way the firmware does.
+- The simulator: `--demo` as a launch argument starts the demo at once (screenshots); Core MIDI in the simulator sees
+  the Mac's MIDI devices, so an FM-1 plugged into the Mac can be mirrored there too.
+- Recording a new demo: while mirroring, a long press on the status line starts recording ("REC"); another stops it and
+  shares the file. Replace `FM1Mirror/demo.syx` with it. The file is the SysEx stream as it came, with pause markers
+  (`F0 7D 54 4D ms0 ms1 ms2 F7`) so the demo plays at the pace it was recorded.
 
-## The protocol, in short
+## The protocols, in short
 
-fm1-base `device/mirror.c`. Every message is `F0 pack7(00 59 cmd len24 body ~sum8(body)) F7`. The host sends
-cmd 0x50 with 2 (refresh: on, the whole screen), then 1 every 2 s as a keep-alive (6 s without one and the FM-1 stops),
-and 0 to stop. The FM-1 answers with its hello (0x50: version, on, width - 1, height - 1), rectangles (0x51: x, y, w,
-h, seq, then the pixels run-length coded on RGB565 with a 64-entry colour cache) and fills (0x52), and reports the
-panel (0x53: buttons, keys, encoders, MASTER, the lights). `seq` counts rectangles and fills: a jump means one was
-lost. Core MIDI delivers SysEx as Universal MIDI Packets (SysEx7, type 3), reassembled in `UMPSysEx.swift`.
+- **Big Screen** (pfkellogg's, on M-VAVE's Open firmware and others): the host sends `F0 7D 46 53 00 F7` about once a
+  second (`01` asks for the whole screen again); the FM-1 answers with screen rows
+  (`F0 7D 'F' 'S' 01 row col {count colour}… F7`, 7-bit packed RGB565 runs), the sound name (`02`) and the tempo (`03`).
+  It answers over USB and over Bluetooth MIDI. See `BigScreen.swift`.
+- **fm1-base's mirror** (`device/mirror.c`): `F0 pack7(00 59 cmd len24 body ~sum8(body)) F7`. The host sends cmd 0x50
+  with 2 (the whole screen), then 1 every 2 s as a keep-alive, and 0 to stop; the FM-1 answers with its hello,
+  run-length coded rectangles and fills, and its panel. See `MirrorScreen.swift`.
 
-## Not yet
+Core MIDI delivers SysEx as Universal MIDI Packets (SysEx7), reassembled in `UMPSysEx.swift`.
 
-The panel as the FM-1 reports it (its buttons, keys and lights) and playing the FM-1 from the phone (cmd 0x54), both
-of which the web page has; Bluetooth MIDI as a transport. The decoder already parses the panel reports.
+## Credits and licence
 
-## Licence
+MPL-2.0. This is a fork of [FM1Mirror](https://github.com/davidpryan/FM1Mirror), Copyright (C) 2026 David Ryan, whose
+mirror format and reference decoder follow [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal
+(MPL-2.0). Big Screen support, Bluetooth, the German translation, the iPhone Duo layouts and the demo recorder:
+Copyright (C) 2026 davidzion1, under the same licence. The Big Screen protocol is pfkellogg's. The first demo is a
+recorded session of [LOOM-8](https://github.com/charlesvestal/fm1-loom) (MPL-2.0).
 
-MPL-2.0, like fm1-base's mirror, whose format and reference decoder this follows. Copyright (C) 2026 David Ryan.
+M-VAVE and FM-1 are names of their owner, used here only to say which device the app works with.

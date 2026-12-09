@@ -15,7 +15,18 @@ final class MirrorController: ObservableObject {
     enum State: Equatable { case idle, connecting, mirroring, demo, failed(String) }
 
     @Published private(set) var devices: [MIDIDevice] = []
-    @Published private(set) var state: State = .idle
+    @Published private(set) var state: State = .idle {
+        didSet {
+            // The screen stays on while there is a picture to watch (mirroring, connecting, the demo), and dims as
+            // usual otherwise (in the background too: pauseForBackground sets .idle).
+            let keepAwake: Bool
+            switch state {
+            case .connecting, .mirroring, .demo: keepAwake = true
+            case .idle, .failed: keepAwake = false
+            }
+            if UIApplication.shared.isIdleTimerDisabled != keepAwake { UIApplication.shared.isIdleTimerDisabled = keepAwake }
+        }
+    }
     @Published private(set) var image: CGImage?
     @Published private(set) var stats = MirrorStats()
     @Published private(set) var hello: MirrorHello?
@@ -23,6 +34,16 @@ final class MirrorController: ObservableObject {
     @Published private(set) var wire = MirrorLink.Wire()
     @Published private(set) var mirrorFrames = 0
     @Published var selected: MIDIDevice?
+    /// Which screen protocol the firmware answered in: fm1-base's (LOOM-8 …) or FM-1 Big Screen's (Skiff + Big Screen,
+    /// SLOOP, Melodee, M-VAVE's Open firmware + Big Screen, which also answers over Bluetooth).
+    @Published private(set) var proto: ScreenProtocol = .unknown
+    /// The sound playing, as Big Screen firmwares report it.
+    @Published private(set) var soundName = ""
+    @Published var look: ScreenLook = ScreenLook(rawValue: UserDefaults.standard.string(forKey: "look") ?? "") ?? .color {
+        didSet { UserDefaults.standard.set(look.rawValue, forKey: "look"); lastGeneration = -1; redrawIfChanged() }
+    }
+
+    enum ScreenProtocol: Equatable { case unknown, base, bigScreen }
 
     let screen = MirrorScreen()
     private var link: MirrorLink?
@@ -31,13 +52,23 @@ final class MirrorController: ObservableObject {
     private var lastGeneration = -1
     private var lastRefreshAsk = Date.distantPast
     private var connectedAt = Date.distantPast
+    private var ticks = 0
+    /// Mirror messages since connecting; `mirrorFrames` follows it at the redraw rate.
+    private var framesSeen = 0
+    /// A demo being recorded (long press on the status line): when it began, and the stream so far.
+    @Published private(set) var recordingSince: Date?
+    private var recorder = Recording.Recorder()
+    /// Mirror by itself when an FM-1 turns up (paired over Bluetooth, plugged in, the app opened), not after Stopp.
+    private var userStopped = false
+    private var knownDevices: Set<MIDIDevice.ID> = []
     private var demoTask: Task<Void, Never>?
     private var lifecycle: [AnyCancellable] = []
 
     init() {
         do {
             let l = try MirrorLink(name: "FM1Mirror")
-            l.onMessage = { [weak self] msg in Task { @MainActor in self?.handle(msg) } }
+            // (the main queue: cheaper than a Task per message, and strictly in order, row after row)
+            l.onMessage = { [weak self] msg in DispatchQueue.main.async { MainActor.assumeIsolated { self?.handle(msg) } } }
             l.onSetupChanged = { [weak self] in Task { @MainActor in self?.rescan() } }
             link = l
         } catch {
@@ -47,7 +78,10 @@ final class MirrorController: ObservableObject {
         let nc = NotificationCenter.default
         nc.publisher(for: UIApplication.didEnterBackgroundNotification).sink { [weak self] _ in self?.pauseForBackground() }
             .store(in: &lifecycle)
-        nc.publisher(for: UIApplication.willEnterForegroundNotification).sink { [weak self] _ in self?.rescan() }
+        nc.publisher(for: UIApplication.willEnterForegroundNotification).sink { [weak self] _ in
+            self?.knownDevices = []                   // (back in front: mirror again by itself)
+            self?.rescan()
+        }
             .store(in: &lifecycle)
     }
 
@@ -59,8 +93,31 @@ final class MirrorController: ObservableObject {
             selected = found.first(where: { $0.looksLikeFM1 && $0.destination != nil }) ?? found.first(where: { $0.destination != nil })
         }
         if case .mirroring = state, link.isConnected, !found.contains(where: { $0.id == selected?.id }) {
-            disconnect(note: "The FM-1 was unplugged.")
+            disconnect(note: String(localized: "The connection to the FM-1 is gone."))
         }
+        let newFM1 = found.first { $0.looksLikeFM1 && $0.destination != nil && !knownDevices.contains($0.id) }
+        knownDevices = Set(found.map(\.id))
+        if let newFM1 {
+            userStopped = false
+            // An FM-1 plugged in or paired after the app started: take it, unless one is already being mirrored.
+            // (Without an FM-1 at launch the menu falls back to any MIDI device, e.g. iOS's network session, and kept it.)
+            switch state {
+            case .mirroring, .connecting: break
+            default: selected = newFM1
+            }
+        }
+        if !userStopped, let s = selected, s.looksLikeFM1, s.destination != nil {
+            switch state {
+            case .idle, .failed: connect()
+            default: break
+            }
+        }
+    }
+
+    /// Stopp in the toolbar: no mirroring by itself until the FM-1 comes again.
+    func stopByUser() {
+        userStopped = true
+        disconnect()
     }
 
     // MARK: the session
@@ -68,7 +125,7 @@ final class MirrorController: ObservableObject {
     func connect() {
         guard let link else { return }
         guard let dev = selected, dev.destination != nil else {
-            state = .failed("No MIDI device with an input and an output. Connect the FM-1 by USB-C.")
+            state = .failed(String(localized: "No MIDI device with an input and an output. Connect the FM-1 by USB-C or pair it over Bluetooth."))
             return
         }
         stopDemo()
@@ -76,30 +133,39 @@ final class MirrorController: ObservableObject {
         screen.clear()
         screen.resync()
         mirrorFrames = 0
+        framesSeen = 0
         hello = nil
+        proto = .unknown
+        soundName = ""
         state = .connecting
         connectedAt = Date()
-        link.send(MirrorScreen.request(2))
+        ticks = 0
+        link.send(MirrorScreen.request(2))              // both protocols asked: the firmware answers in the one it has
+        link.send(BigScreen.helloAll)
         wire = link.wire
         keepAlive?.invalidate()
-        keepAlive = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { [weak self] _ in
+        keepAlive = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 guard let self, let link = self.link else { return }
-                link.send(MirrorScreen.request(1))
-                if case .connecting = self.state, Date().timeIntervalSince(self.connectedAt) > 6 {
-                    link.send(MirrorScreen.request(2))   // (asked again: the first may have gone before the device was ready)
-                }
-                self.wire = link.wire
+                self.ticks += 1
+                let again: Bool
+                if case .connecting = self.state, Date().timeIntervalSince(self.connectedAt) > 6, self.ticks % 6 == 0 {
+                    again = true                          // (asked again: the first may have gone before the device was ready)
+                } else { again = false }
+                if self.proto != .base { link.send(again ? BigScreen.helloAll : BigScreen.hello) }   // Big Screen: once a second
+                if self.proto != .bigScreen, self.ticks % 2 == 0 { link.send(MirrorScreen.request(again ? 2 : 1)) } // fm1-base: every 2 s
+                if self.wire != link.wire { self.wire = link.wire }
             }
         }
         startRedraw()
     }
 
     func disconnect(note: String? = nil) {
+        if recordingSince != nil { recordingSince = nil; recorder = Recording.Recorder() }   // (half a recording is no demo)
         keepAlive?.invalidate()
         keepAlive = nil
         if let link, link.isConnected {
-            link.send(MirrorScreen.request(0))
+            if proto != .bigScreen { link.send(MirrorScreen.request(0)) }   // (Big Screen stops by itself without hellos)
             link.disconnect()
         }
         stopRedraw()
@@ -109,12 +175,26 @@ final class MirrorController: ObservableObject {
     func askRefresh() {
         guard let link, link.isConnected else { return }
         screen.resync()
-        link.send(MirrorScreen.request(2))
+        if proto != .bigScreen { link.send(MirrorScreen.request(2)) }
+        if proto != .base { link.send(BigScreen.helloAll) }
     }
 
     private func handle(_ msg: [UInt8]) {
+        if recordingSince != nil { recorder.add(msg) }
+        // (counters published by the redraw tick, values only when they change: every @Published set redraws the
+        //  whole view, and a full Big Screen picture is 240 row messages)
+        if let b = screen.feedBigScreen(message: msg) {
+            framesSeen += 1
+            if proto != .bigScreen { proto = .bigScreen }
+            switch b {
+            case .row: if case .connecting = state { state = .mirroring }
+            case .name(let n): if soundName != n { soundName = n }
+            default: break
+            }
+            return
+        }
         let r = screen.feed(message: msg)
-        if r.cmd != nil { mirrorFrames += 1 }
+        if r.cmd != nil { framesSeen += 1; if proto != .base { proto = .base } }
         if r.cmd == MirrorCommand.request, let h = screen.hello {
             hello = h
             if h.on, case .connecting = state { state = .mirroring }
@@ -125,16 +205,21 @@ final class MirrorController: ObservableObject {
             askRefresh()
         }
         if case .connecting = state, r.cmd == MirrorCommand.rect || r.cmd == MirrorCommand.fill { state = .mirroring }
-        stats = screen.stats
     }
 
-    /// The status line's second half: what the wire says while the screen is awaited, or after a failure.
+    /// A hint for the status line only when the screen is overdue (4 s after connecting), else nil.
+    var problemNote: String? {
+        guard case .connecting = state, Date().timeIntervalSince(connectedAt) > 4 else { return nil }
+        return wireNote
+    }
+
+    /// The status line's details: what the wire says while the screen is awaited, or after a failure.
     var wireNote: String {
         let w = link?.wire ?? wire
         if case .connecting = state, Date().timeIntervalSince(connectedAt) > 4 {
-            if w.packets == 0 { return "Nothing comes back from the device. Is its USB PORT \"computer\" (LOOM-8: Setup)? " + w.summary }
-            if w.sysex == 0 { return "MIDI comes in but no SysEx: not a mirror. " + w.summary }
-            if mirrorFrames == 0 { return "SysEx comes in but not the mirror's: the firmware may lack it. " + w.summary }
+            if w.packets == 0 { return String(localized: "Nothing comes back from the FM-1. Is the Open firmware with Big Screen installed?") + " " + w.summary }
+            if w.sysex == 0 { return String(localized: "MIDI comes in, but no SysEx: not a mirror.") + " " + w.summary }
+            if mirrorFrames == 0 { return String(localized: "SysEx comes in, but not the mirror's: the firmware probably lacks it.") + " " + w.summary }
         }
         return w.summary + " / \(mirrorFrames) mirror"
     }
@@ -154,10 +239,11 @@ final class MirrorController: ObservableObject {
     }
 
     private func redrawIfChanged() {
-        if let link { wire = link.wire }
+        if mirrorFrames != framesSeen { mirrorFrames = framesSeen }
+        if stats != screen.stats { stats = screen.stats }
         guard screen.generation != lastGeneration else { return }
         lastGeneration = screen.generation
-        image = Self.makeImage(screen.rgba())
+        image = Self.makeImage(screen.rgba(look: look))
     }
 
     static func makeImage(_ rgba: [UInt8]) -> CGImage? {
@@ -178,13 +264,36 @@ final class MirrorController: ObservableObject {
         }
     }
 
+    // MARK: recording a demo (for the app's own: the stream as it comes, with its pauses)
+
+    /// Starts recording while mirroring; the whole screen is asked for first, so the recording opens on a full picture.
+    func startRecording() {
+        guard case .mirroring = state else { return }
+        recorder = Recording.Recorder()
+        recordingSince = Date()
+        askRefresh()
+    }
+
+    /// Stops recording and writes the file (FM1-demo-<date>.syx in the temporary folder), or nil when nothing came.
+    func stopRecording() -> URL? {
+        guard recordingSince != nil else { return nil }
+        recordingSince = nil
+        guard !recorder.isEmpty else { return nil }
+        let stamp = Date().formatted(.iso8601.year().month().day().time(includingFractionalSeconds: false))
+            .replacingOccurrences(of: ":", with: "-")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("FM1-demo-\(stamp).syx")
+        do { try recorder.data.write(to: url) } catch { return nil }
+        recorder = Recording.Recorder()
+        return url
+    }
+
     // MARK: the demo (a recorded stream, so the app shows a screen with no FM-1 around)
 
     func startDemo() {
         disconnect()
         guard let url = Bundle.main.url(forResource: "demo", withExtension: "syx"),
               let data = try? Data(contentsOf: url) else {
-            state = .failed("No demo recording in the app.")
+            state = .failed(String(localized: "No demo recording in the app."))
             return
         }
         var splitter = SysExSplitter()
@@ -194,14 +303,31 @@ final class MirrorController: ObservableObject {
         state = .demo
         startRedraw()
         demoTask?.cancel()
+        soundName = ""
+        let timed = messages.contains { Recording.pauseMs($0) != nil }
         demoTask = Task { [weak self] in
-            for (k, msg) in messages.enumerated() {      // about the pace it was made: ~150 messages a second
+          repeat {                                       // (a recording with pauses plays over and over, as on a shelf)
+            self?.screen.resync()
+            for (k, msg) in messages.enumerated() {
                 if Task.isCancelled { return }
                 guard let self else { return }
-                self.screen.feed(message: msg)
-                self.stats = self.screen.stats
-                if k % 3 == 0 { try? await Task.sleep(nanoseconds: 20_000_000) }
+                if let ms = Recording.pauseMs(msg) {      // a recording with its pauses: at the pace it was played
+                    try? await Task.sleep(nanoseconds: UInt64(ms) * 1_000_000)
+                    continue
+                }
+                if let b = self.screen.feedBigScreen(message: msg) {
+                    if case .name(let n) = b, self.soundName != n { self.soundName = n }
+                } else {
+                    self.screen.feed(message: msg)
+                }
+                if timed {
+                    if k % 40 == 0 { await Task.yield() }
+                } else if k % 3 == 0 {                    // (the first demo, no pauses: about the pace it was made)
+                    try? await Task.sleep(nanoseconds: 20_000_000)
+                }
             }
+            if timed { try? await Task.sleep(nanoseconds: 1_000_000_000) }
+          } while timed && !Task.isCancelled
         }
     }
 

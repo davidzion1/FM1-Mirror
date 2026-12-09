@@ -181,14 +181,65 @@ public final class MirrorScreen {
         return true
     }
 
-    /// The screen as 8-bit RGBA, row-major, for an image.
-    public func rgba() -> [UInt8] {
+    /// Paints pixels of one row (the Big Screen protocol), counted as a frame.
+    func paintRow(_ y: Int, _ row: [(Int, UInt16)]) {
+        stats.frames += 1
+        stats.rects += 1
+        for (x, c) in row { pixels[y * MirrorScreen.width + x] = c }
+        generation += 1
+    }
+
+    func noteBad() { stats.bad += 1 }
+
+    /// The screen as 8-bit RGBA, row-major, for an image, in the chosen look.
+    public func rgba(look: ScreenLook = .color) -> [UInt8] {
         var out = [UInt8](repeating: 255, count: pixels.count * 4)
         for (k, v) in pixels.enumerated() {
-            out[k * 4] = UInt8(Int(v >> 11) * 255 / 31)
-            out[k * 4 + 1] = UInt8(Int(v >> 5 & 63) * 255 / 63)
-            out[k * 4 + 2] = UInt8(Int(v & 31) * 255 / 31)
+            let (r, g, b) = look.paint(v)
+            out[k * 4] = r
+            out[k * 4 + 1] = g
+            out[k * 4 + 2] = b
         }
         return out
+    }
+}
+
+/// Ways to show the screen that are easier to read for some eyes (after FM-1 Big Screen's looks): the FM-1 draws
+/// light on black, so anything that is not background can be lifted to full strength.
+public enum ScreenLook: String, CaseIterable, Identifiable, Sendable {
+    case color, bright, yellow, white, inverted
+
+    public var id: String { rawValue }
+
+    public var label: String {
+        switch self {
+        case .color: return "Color"
+        case .bright: return "Bright color"
+        case .yellow: return "Yellow on black"
+        case .white: return "White on black"
+        case .inverted: return "Black on white"
+        }
+    }
+
+    public func paint(_ c: UInt16) -> (UInt8, UInt8, UInt8) {
+        let r5 = Int(c >> 11), g6 = Int(c >> 5 & 63), b5 = Int(c & 31)
+        var r = Double(r5 << 3 | r5 >> 2), g = Double(g6 << 2 | g6 >> 4), b = Double(b5 << 3 | b5 >> 2)
+        if self == .color { return (UInt8(r), UInt8(g), UInt8(b)) }
+        let luma = (0.299 * r + 0.587 * g + 0.114 * b) / 255
+        let lit = UInt8(min(1, luma * 1.6) * 255)
+        switch self {
+        case .bright:
+            r = min(255, r * 1.6); g = min(255, g * 1.6); b = min(255, b * 1.6)
+            let l = (0.299 * r + 0.587 * g + 0.114 * b) / 255, want = 0.8
+            if l > 0.03 && l < want {                     // a dark colour on black: up to 80 % brightness, same hue
+                let t = (want - l) / (1 - l)
+                r += (255 - r) * t; g += (255 - g) * t; b += (255 - b) * t
+            }
+            return (UInt8(r), UInt8(g), UInt8(b))
+        case .yellow: return (lit, lit, 0)
+        case .white: return (lit, lit, lit)
+        case .inverted: return (255 - lit, 255 - lit, 255 - lit)
+        case .color: return (UInt8(r), UInt8(g), UInt8(b))
+        }
     }
 }
