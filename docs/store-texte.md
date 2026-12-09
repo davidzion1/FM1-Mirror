@@ -21,7 +21,9 @@ FM-1 Mirror spiegelt das Display der M-VAVE FM-1 Groovebox groß auf dein iPhone
 • Demo-Modus, um die App ohne Gerät auszuprobieren
 • Deutsch und Englisch, keine Werbung, keine Datenerfassung
 
-Voraussetzung: eine FM-1 mit der Open-Firmware der Community und der App „Big Screen“. Die Anleitung zur Einrichtung findest du in der App und auf GitHub.
+Voraussetzung: ein FM-1 mit M-VAVEs Open-Firmware und Big Screen. Die Anleitung zur Einrichtung findest du auf GitHub.
+
+Big Screen ist ein Projekt von FM-1 Big Screen (aikellogg.com), dem Original mit eigenen Apps für Mac, Windows, Linux, Android und iOS. FM-1 Mirror ist eine davon unabhängige App, die das Big-Screen-Bild anzeigt.
 
 FM-1 Mirror ist eine unabhängige Open-Source-App und kein Produkt von M-VAVE. „FM-1“ und „M-VAVE“ sind Marken ihrer jeweiligen Inhaber.
 
@@ -48,7 +50,9 @@ FM-1 Mirror mirrors the display of the M-VAVE FM-1 groovebox in large size on yo
 • Demo mode to try the app without a device
 • English and German, no ads, no data collection
 
-Requires an FM-1 running the community Open firmware with the "Big Screen" app. Setup instructions are in the app and on GitHub.
+Requires an FM-1 running M-VAVE's Open firmware with Big Screen. Setup instructions are on GitHub.
+
+Big Screen is a project of FM-1 Big Screen (aikellogg.com), the original with its own apps for Mac, Windows, Linux, Android and iOS. FM-1 Mirror is a separate, independent app that displays the Big Screen picture.
 
 FM-1 Mirror is an independent open-source app and not a product of M-VAVE. "FM-1" and "M-VAVE" are trademarks of their respective owners.
 

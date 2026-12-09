@@ -91,6 +91,9 @@ Klappt das nicht, vor allem bei neueren FM-1 mit M-VAVE-Logo, nimm **Back to off
 
 ## Herkunft
 
-Die App beruht auf [davidpryan/FM1Mirror](https://github.com/davidpryan/FM1Mirror) (MPL-2.0). Dazugekommen sind das
-Big-Screen-Protokoll von [pfkellogg](https://github.com/pfkellogg/fm1-mirror-bluetooth) (MIT), Bluetooth-MIDI und die
-Darstellungsarten. M-VAVE und FM-1 sind Namen von M-VAVE. Diese App ist kein Produkt von M-VAVE.
+Die App beruht auf [davidpryan/FM1Mirror](https://github.com/davidpryan/FM1Mirror) (MPL-2.0). Dazugekommen sind
+Bluetooth-MIDI, die Darstellungsarten und die Unterstützung für Big Screen.
+
+Big Screen stammt von [FM-1 Big Screen](https://aikellogg.com) (pfkellogg), dem Original-Projekt mit eigenen Apps für
+Mac, Windows, Linux, Android und iOS. FM-1 Mirror ist eine davon unabhängige App, die das Big-Screen-Bild anzeigen
+kann. M-VAVE und FM-1 sind Namen von M-VAVE. Diese App ist kein Produkt von M-VAVE.
