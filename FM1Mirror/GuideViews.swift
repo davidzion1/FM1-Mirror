@@ -87,7 +87,11 @@ struct WrapRow<Content: View>: View {
 
 struct PaneTitle: View {
     let text: String
-    var body: some View { Text(text.localizedUppercase).font(.caption.weight(.bold)).foregroundStyle(GuideColor.dim).kerning(0.5) }
+    var body: some View {
+        // shrinks rather than breaking a word into syllables when the pane is narrow
+        Text(text.localizedUppercase).font(.caption.weight(.bold)).foregroundStyle(GuideColor.dim).kerning(0.5)
+            .lineLimit(2).minimumScaleFactor(0.6)
+    }
 }
 
 /// The 27 keys with their numbers, the scale tinted, the chord lit, the root outlined.

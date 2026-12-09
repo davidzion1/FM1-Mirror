@@ -45,16 +45,21 @@ struct ContentView: View {
     // MARK: layouts
 
     private func landscapeBody(_ geo: GeometryProxy) -> some View {
-        HStack(alignment: .top, spacing: 6) {
-            ChordPane(g: guide).frame(maxWidth: .infinity)
+        // Both panes get the same width, at least minPane: on a small landscape window (the iPhone Duo's
+        // outer screen) the FM-1's screen gives way rather than squeezing a pane into a sliver.
+        let minPane: CGFloat = 150, gaps: CGFloat = 6 * 2 + 8 * 2
+        let side = max(200, min(geo.size.height - (chromeHidden ? 20 : 110), geo.size.width - gaps - 2 * minPane))
+        let pane = max(minPane, (geo.size.width - gaps - side) / 2)
+        return HStack(alignment: .top, spacing: 6) {
+            ChordPane(g: guide).frame(width: pane)
             VStack(spacing: 4) {
                 Spacer(minLength: 0)
                 screen.aspectRatio(1, contentMode: .fit)
                 if guide.keyboard == .centre { KeyboardStrip(g: guide); legend }
                 Spacer(minLength: 0)
             }
-            .frame(width: max(200, geo.size.height - (chromeHidden ? 20 : 110)))
-            KeyScalePane(g: guide).frame(maxWidth: .infinity)
+            .frame(width: side)
+            KeyScalePane(g: guide).frame(width: pane)
         }
         .padding(.horizontal, 8)
     }
@@ -68,10 +73,12 @@ struct ContentView: View {
                 .frame(height: min(geo.size.width, geo.size.height * 0.7))
                 .layoutPriority(1)
             if guide.keyboard == .centre { KeyboardStrip(g: guide).padding(.horizontal, 8); legend }
+            // (each pane scrolls inside itself; wrapping them in another ScrollView cut them off at the bottom)
             HStack(alignment: .top, spacing: 6) {
-                ScrollView { ChordPane(g: guide) }
-                ScrollView { KeyScalePane(g: guide) }
+                ChordPane(g: guide)
+                KeyScalePane(g: guide)
             }
+            .frame(maxHeight: .infinity)
             .padding(.horizontal, 8)
         }
     }
