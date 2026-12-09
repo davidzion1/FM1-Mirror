@@ -66,7 +66,7 @@ mirror format and reference decoder follow [fm1-base](https://github.com/charles
 Copyright (C) 2026 davidzion1, under the same licence. The first demo is a recorded session of
 [LOOM-8](https://github.com/charlesvestal/fm1-loom) (MPL-2.0).
 
-**Big Screen** is the original work of [pfkellogg](https://github.com/pfkellogg): [FM-1 Big Screen](https://aikellogg.com), the project that
+**Big Screen** is the original work of Patrick ([pfkellogg](https://github.com/pfkellogg)): [FM-1 Big Screen](https://aikellogg.com), the project that
 created the Big Screen protocol and its apps for Mac, Windows, Linux, Android and iOS. This app is an independent
 client of that protocol: its Swift code was written from the protocol as documented on the firmware side
 (fm1_open `screen_mirror`, MIT) and contains no code from the FM-1 Big Screen apps.

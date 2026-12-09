@@ -91,6 +91,6 @@ If that doesn't work, especially on newer FM-1 units with the M-VAVE logo, use *
 The app is based on [davidpryan/FM1Mirror](https://github.com/davidpryan/FM1Mirror) (MPL-2.0). Added on top are
 Bluetooth MIDI, the display looks and support for Big Screen.
 
-Big Screen comes from [FM-1 Big Screen](https://aikellogg.com) (pfkellogg), the original project with its own apps for
+Big Screen comes from [FM-1 Big Screen](https://aikellogg.com) by Patrick (pfkellogg), the original project with its own apps for
 Mac, Windows, Linux, Android and iOS. FM-1 Mirror is a separate, independent app that can display the Big Screen
 picture. M-VAVE and FM-1 are names of M-VAVE. This app is not an M-VAVE product.
