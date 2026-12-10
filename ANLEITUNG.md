@@ -42,6 +42,9 @@ schlägt dabei Version V14 vor; das ist richtig, denn die Open-Firmware hat eine
 
 FM-1 Display aus dem App Store auf iPhone oder iPad laden. Die App ist kostenlos.
 
+Sie läuft auch auf Macs mit Apple-Chip (M1 oder neuer). Im Mac App Store steht sie unter „iPhone- & iPad-Apps“ mit dem
+Hinweis „Entwickelt für iPad“. Getestet auf einem M2 Pro, per USB und per Bluetooth.
+
 ## 4. Über Bluetooth spiegeln
 
 1. Am FM-1 **HOME** gedrückt halten und **GLO** drücken. Mit **K1** Bluetooth auf **ON** stellen, mit **K3** die

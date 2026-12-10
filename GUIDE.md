@@ -40,6 +40,9 @@ is correct, because the Open firmware has its own version numbers.
 
 Get FM-1 Display from the App Store on your iPhone or iPad. The app is free.
 
+It also runs on Macs with Apple silicon (M1 or later). In the Mac App Store it is listed under "iPhone & iPad Apps" as
+"Designed for iPad". Tested on an M2 Pro, over USB and over Bluetooth.
+
 ## 4. Mirror over Bluetooth
 
 1. On the FM-1, hold **HOME** and press **GLO**. Use **K1** to set Bluetooth to **ON** and **K3** to set the BLE role
