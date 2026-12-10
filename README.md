@@ -71,7 +71,9 @@ created the Big Screen protocol and its apps for Mac, Windows, Linux, Android an
 
 Note: parts of `FM1MirrorKit/Sources/FM1MirrorKit/BigScreen.swift` (the hello constants and the row decoding) match
 `Sources/Codec.swift` of [pfkellogg/fm1-mirror-ios](https://github.com/pfkellogg/fm1-mirror-ios), Copyright (C) 2026
-Patrick F. Kellogg, GPL-3.0-or-later. An earlier version of this README wrongly said otherwise. The licence of that
-file is being clarified with its author.
+Patrick F. Kellogg, GPL-3.0-or-later. Patrick F. Kellogg has given permission to use those lines in this app under
+MPL-2.0. An earlier version of this README wrongly said otherwise.
+
+Big Screen protocol and decoding by Patrick F. Kellogg ([aikellogg.com](https://aikellogg.com)).
 
 M-VAVE and FM-1 are names of their owner, used here only to say which device the app works with.
