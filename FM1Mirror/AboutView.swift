@@ -17,7 +17,7 @@ struct AboutSheet: View {
             List {
                 Section {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(verbatim: "FM-1 Mirror").font(.title2.bold())
+                        Text(verbatim: "FM-1 Display").font(.title2.bold())
                         Text("Version \(version)").font(.footnote).foregroundStyle(.secondary)
                     }
                     .padding(.vertical, 4)

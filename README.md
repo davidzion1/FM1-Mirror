@@ -1,4 +1,6 @@
-# FM-1 Mirror for iPhone and iPad
+# FM-1 Display for iPhone and iPad
+
+Formerly "FM-1 Mirror". Renamed in version 1.1, so it is not confused with FM-1 Big Screen, whose apps used that name before.
 
 The M-VAVE FM-1's screen, live and large on an iPhone or iPad: over a USB-C cable or over Bluetooth MIDI. Made for
 anyone who finds the FM-1's 240 x 240 display too small. Optimised for the foldable iPhone Duo (closed, open and

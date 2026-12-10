@@ -1,10 +1,10 @@
 # Privacy Policy · Datenschutzerklärung
 
-**FM-1 Mirror** · last updated / Stand: 9 December 2026
+**FM-1 Display** · last updated / Stand: 9 December 2026
 
 ## English
 
-FM-1 Mirror does not collect, store or share any personal data.
+FM-1 Display does not collect, store or share any personal data.
 
 - **No accounts, no tracking, no analytics, no advertising.** The app makes no connections to the internet.
 - **Bluetooth and USB** are used only to connect to your FM-1 and receive its screen. What the FM-1 sends stays on
@@ -17,7 +17,7 @@ If you have questions, open an issue at <https://github.com/davidzion1/FM1-Mirro
 
 ## Deutsch
 
-FM-1 Mirror erhebt, speichert und teilt keine personenbezogenen Daten.
+FM-1 Display erhebt, speichert und teilt keine personenbezogenen Daten.
 
 - **Keine Konten, kein Tracking, keine Analyse, keine Werbung.** Die App baut keine Verbindungen ins Internet auf.
 - **Bluetooth und USB** dienen nur dazu, sich mit deinem FM-1 zu verbinden und dessen Bildschirm zu empfangen. Was das

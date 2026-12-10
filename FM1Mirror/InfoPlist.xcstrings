@@ -8,13 +8,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FM-1 Mirror"
+            "value" : "FM-1 Display"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "FM-1 Mirror"
+            "value" : "FM-1 Display"
           }
         }
       }

@@ -1,6 +1,6 @@
-# FM-1 Mirror: Guide
+# FM-1 Display: Guide
 
-FM-1 Mirror shows the screen of the M-VAVE FM-1 in large size on your iPhone or iPad, wirelessly over Bluetooth or with
+FM-1 Display shows the screen of the M-VAVE FM-1 in large size on your iPhone or iPad, wirelessly over Bluetooth or with
 a USB-C cable.
 
 For this to work, the FM-1 has to send its screen out, and not every firmware can do that. This guide uses **M-VAVE's
@@ -38,7 +38,7 @@ is correct, because the Open firmware has its own version numbers.
 
 ## 3. Install the app
 
-Get FM-1 Mirror from the App Store on your iPhone or iPad. The app is free.
+Get FM-1 Display from the App Store on your iPhone or iPad. The app is free.
 
 ## 4. Mirror over Bluetooth
 
@@ -92,5 +92,5 @@ The app is based on [davidpryan/FM1Mirror](https://github.com/davidpryan/FM1Mirr
 Bluetooth MIDI, the display looks and support for Big Screen.
 
 Big Screen comes from [FM-1 Big Screen](https://aikellogg.com) by Patrick (pfkellogg), the original project with its own apps for
-Mac, Windows, Linux, Android and iOS. FM-1 Mirror is a separate, independent app that can display the Big Screen
+Mac, Windows, Linux, Android and iOS. FM-1 Display is a separate, independent app that can display the Big Screen
 picture. M-VAVE and FM-1 are names of M-VAVE. This app is not an M-VAVE product.
