@@ -7,6 +7,7 @@ struct ContentView: View {
     @StateObject private var guide = GuideSettings()
     @State private var chromeHidden = false
     @State private var bluetoothShown = false
+    @State private var aboutShown = false
     @State private var showDetails = false
     @State private var recorded: RecordedFile?
 
@@ -31,6 +32,7 @@ struct ContentView: View {
         .sheet(isPresented: $bluetoothShown, onDismiss: { mirror.rescan() }) {
             BluetoothSheet { bluetoothShown = false }
         }
+        .sheet(isPresented: $aboutShown) { AboutSheet { aboutShown = false } }
         .sheet(item: $recorded) { file in ShareSheet(items: [file.url]) }
         .statusBarHidden(chromeHidden)
         .persistentSystemOverlays(chromeHidden ? .hidden : .automatic)
@@ -138,6 +140,7 @@ struct ContentView: View {
                     ForEach(ScreenLook.allCases) { Text(LocalizedStringKey($0.label)).tag($0) }
                 }
             } label: { Label("Look", systemImage: "circle.lefthalf.filled") }
+            Button { aboutShown = true } label: { Label("About", systemImage: "info.circle") }
             Button { withAnimation { guide.shown.toggle() } } label: {
                 Label(guide.shown ? LocalizedStringKey("Hide chords") : LocalizedStringKey("Chords"),
                       systemImage: guide.shown ? "pianokeys.inverse" : "pianokeys")

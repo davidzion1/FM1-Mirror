@@ -1,6 +1,126 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "About" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über"
+          }
+        }
+      }
+    },
+    "Based on FM1Mirror by David Ryan" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basiert auf FM1Mirror von David Ryan"
+          }
+        }
+      }
+    },
+    "Big Screen protocol and decoding by Patrick F. Kellogg" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Big-Screen-Protokoll und Dekodierung von Patrick F. Kellogg"
+          }
+        }
+      }
+    },
+    "Big Screen support, Bluetooth, German translation and iPhone Duo layouts by David Zion" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Big-Screen-Unterstützung, Bluetooth, deutsche Übersetzung und iPhone-Duo-Layouts von David Zion"
+          }
+        }
+      }
+    },
+    "Credits" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitwirkende"
+          }
+        }
+      }
+    },
+    "Licence" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lizenz"
+          }
+        }
+      }
+    },
+    "M-VAVE and FM-1 are names of their owner. This app is not a product of M-VAVE." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M-VAVE und FM-1 sind Namen ihres Inhabers. Diese App ist kein Produkt von M-VAVE."
+          }
+        }
+      }
+    },
+    "Mirror format after fm1-base by Charles Vestal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spiegel-Format nach fm1-base von Charles Vestal"
+          }
+        }
+      }
+    },
+    "Open source under the Mozilla Public License 2.0." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Source unter der Mozilla Public License 2.0."
+          }
+        }
+      }
+    },
+    "Shows the screen of the M-VAVE FM-1 large on iPhone and iPad." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt den Bildschirm des M-VAVE FM-1 groß auf iPhone und iPad."
+          }
+        }
+      }
+    },
+    "Source code and setup guide" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellcode und Anleitung"
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        }
+      }
+    },
     "%@  (%@ at the bottom)": {
       "localizations": {
         "de": {
