@@ -6,6 +6,9 @@ The M-VAVE FM-1's screen, live and large on an iPhone or iPad: over a USB-C cabl
 anyone who finds the FM-1's 240 x 240 display too small. Optimised for the foldable iPhone Duo (closed, open and
 tent mode). The app is in English and German and follows the device's language.
 
+Also runs on Macs with Apple silicon (from the Mac App Store, listed as "Designed for iPad"): tested on an M2 Pro,
+over USB and Bluetooth.
+
 An independent app: not made by, endorsed by or affiliated with M-VAVE.
 
 **Setting up the FM-1 and using the app:** [GUIDE.md](GUIDE.md) (English) · [ANLEITUNG.md](ANLEITUNG.md) (Deutsch)
