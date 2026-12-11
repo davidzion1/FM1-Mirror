@@ -1,6 +1,7 @@
 # FM-1 Display for iPhone and iPad
 
-Formerly "FM-1 Mirror". Renamed in version 1.1, so it is not confused with FM-1 Big Screen, whose apps used that name before.
+Formerly "FM-1 Mirror". Renamed in version 1.1, so it is not confused with FM-1 Big Screen, whose apps used that name
+before.
 
 The M-VAVE FM-1's screen, live and large on an iPhone or iPad: over a USB-C cable or over Bluetooth MIDI. Made for
 anyone who finds the FM-1's 240 x 240 display too small. Optimised for the foldable iPhone Duo (closed, open and
@@ -19,9 +20,12 @@ An independent app: not made by, endorsed by or affiliated with M-VAVE.
 
 ## What it needs
 
-- An FM-1 running M-VAVE's Open firmware with **Big Screen** (the guide shows how to install both). Firmwares built
-  on [fm1-base](https://github.com/charlesvestal/fm1-base) with its mirror, such as
-  [LOOM-8](https://github.com/charlesvestal/fm1-loom), work over USB-C as well.
+- An FM-1 with a firmware that sends its screen. Two ways (the guide shows both):
+  - **Over USB-C:** a firmware that sends its screen by itself. Tested in December 2026: Arctic Scream 2.2.1,
+    Faded Signal 3.7, OberVave 3.8 and Shine On 3.5.2. Firmwares built on
+    [fm1-base](https://github.com/charlesvestal/fm1-base) send their screen only if built with its mirror on
+    (`mirror = true` in `fm1.toml`); [LOOM-8](https://github.com/charlesvestal/fm1-loom) switched it off in 0.19.
+  - **Over USB-C and Bluetooth:** M-VAVE's Open firmware with **Big Screen**.
 - An iPhone or iPad with iOS 17 or later.
 
 ## What it does
@@ -71,8 +75,9 @@ mirror format and reference decoder follow [fm1-base](https://github.com/charles
 Copyright (C) 2026 davidzion1, under the same licence. The first demo is a recorded session of
 [LOOM-8](https://github.com/charlesvestal/fm1-loom) (MPL-2.0).
 
-**Big Screen** is the original work of Patrick ([pfkellogg](https://github.com/pfkellogg)): [FM-1 Big Screen](https://aikellogg.com), the project that
-created the Big Screen protocol and its apps for Mac, Windows, Linux, Android and iOS.
+**Big Screen** is the original work of Patrick ([pfkellogg](https://github.com/pfkellogg)):
+[FM-1 Big Screen](https://github.com/pfkellogg/fm1-mirror), the project that created the Big Screen protocol and its
+apps for Mac, Windows, Linux, Android and iOS.
 
 Note: parts of `FM1MirrorKit/Sources/FM1MirrorKit/BigScreen.swift` (the hello constants and the row decoding) match
 `Sources/Codec.swift` of [pfkellogg/fm1-mirror-ios](https://github.com/pfkellogg/fm1-mirror-ios), Copyright (C) 2026

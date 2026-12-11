@@ -3,16 +3,50 @@
 FM-1 Display zeigt den Bildschirm des M-VAVE FM-1 groß auf deinem iPhone oder iPad, kabellos per Bluetooth oder per
 USB-C-Kabel.
 
-Damit das funktioniert, muss das FM-1 sein Bild nach außen senden. Das kann nicht jede Firmware. Diese Anleitung
-verwendet **M-VAVEs Open-Firmware mit der Erweiterung „Big Screen“**. Nur mit ihr kommt das Bild auch über
-**Bluetooth**.
+Damit das funktioniert, muss das FM-1 sein Bild nach außen senden. Das kann nicht jede Firmware. Es gibt zwei Wege:
 
-Andere Firmwares mit Big Screen (z. B. SLOOP oder Melodee) oder mit dem fm1-base-Mirror (z. B. LOOM-8) funktionieren
-über **USB-C**. Welche Art von Bild ankommt, erkennt die App selbst.
+- **Weg 1: eine Firmware, die ihr Bild selbst sendet.** Firmware aufspielen, FM-1 per USB-C anschließen, fertig.
+  Über Bluetooth kommt damit kein Bild.
+- **Weg 2: M-VAVEs Open-Firmware mit der Erweiterung „Big Screen“.** Ein Schritt mehr, dafür kommt das Bild auch über
+  **Bluetooth**.
 
-## 1. Open-Firmware installieren (am Mac oder PC, mit Chrome oder Edge)
+Welche Art von Bild ankommt, erkennt die App selbst.
 
-Läuft auf deinem FM-1 bereits M-VAVEs Open-Firmware, kannst du direkt mit Schritt 2 weitermachen.
+## App installieren
+
+FM-1 Display aus dem App Store auf iPhone oder iPad laden. Die App ist kostenlos.
+
+Sie läuft auch auf Macs mit Apple-Chip (M1 oder neuer). Im Mac App Store steht sie unter „iPhone- & iPad-Apps“ mit dem
+Hinweis „Entwickelt für iPad“. Getestet auf einem M2 Pro, per USB und per Bluetooth.
+
+## Weg 1: Firmware, die ihr Bild selbst sendet (USB-C)
+
+Diese Firmwares senden ihr Bild ohne Zusatz. Getestet im Dezember 2026:
+
+| Firmware      | Version | USB-C | Bluetooth |
+|---------------|---------|-------|-----------|
+| Arctic Scream | 2.2.1   | ✓     | nein      |
+| Faded Signal  | 3.7     | ✓     | nein      |
+| OberVave      | 3.8     | ✓     | nein      |
+| Shine On      | 3.5.2   | ✓     | nein      |
+
+1. Die Firmware bei [The Firmware Hub](https://thefirmwarehub.com) suchen und so aufspielen, wie es dort beschrieben
+   ist (am Mac oder PC, mit Chrome oder Edge). Sichere eigene Sounds vorher.
+2. Das FM-1 per USB-C an iPhone oder iPad anschließen (siehe [Über USB-C spiegeln](#über-usb-c-spiegeln)).
+
+Andere Firmwares können ebenfalls funktionieren. Ausprobieren schadet nicht: Kommt kein Bild, meldet die App „Vom FM-1
+kommt nichts zurück“. Spätere Versionen einer Firmware können sich anders verhalten als die getesteten.
+
+**Was bedeutet „mirror = true“?** Ob eine Firmware ihr Bild sendet, legt ihr Autor beim Bauen fest, bei Firmwares auf
+Basis von fm1-base mit der Zeile `mirror = true` in der Datei `fm1.toml`. Am FM-1 oder in der App lässt sich das nicht
+einschalten. Sendet eine Firmware kein Bild, hilft nur eine andere Firmware, Weg 2 oder eine Bitte an ihren Autor.
+LOOM-8 zum Beispiel sendet sein Bild seit Version 0.19 nicht mehr.
+
+## Weg 2: Open-Firmware mit Big Screen (USB-C und Bluetooth)
+
+### Open-Firmware installieren (am Mac oder PC, mit Chrome oder Edge)
+
+Läuft auf deinem FM-1 bereits M-VAVEs Open-Firmware, mach direkt mit „Big Screen hinzufügen“ weiter.
 
 1. Das FM-1 aufladen, einschalten und direkt mit einem USB-**Daten**kabel an den Computer anschließen, also nicht über
    einen Hub. Reine Ladekabel übertragen keine Daten.
@@ -31,21 +65,24 @@ Reiter **Projects & sounds** der Workbench. Manche Firmwares bieten eigene Wege 
 auf (ebenfalls im Browser, mit Chrome oder Edge). Danach den Force flash in der Workbench wiederholen. Die Workbench
 schlägt dabei Version V14 vor; das ist richtig, denn die Open-Firmware hat eine eigene Versionsnummer.
 
-## 2. Big Screen hinzufügen (Computer-App „FM-1 Big Screen“)
+### Big Screen hinzufügen (Computer-App „FM-1 Big Screen“)
 
 1. [FM-1 Big Screen](https://github.com/pfkellogg/fm1-mirror#download) für Mac, Windows oder Linux herunterladen und
    öffnen.
 2. Das FM-1 bleibt per USB angeschlossen. Auf **Install Big Screen…** und dann **Install now** klicken. Nach ein bis
    zwei Minuten startet das FM-1 neu.
 
-## 3. App installieren
+Spielst du später eine andere Firmware auf, ist Big Screen wieder weg und muss neu installiert werden.
 
-FM-1 Display aus dem App Store auf iPhone oder iPad laden. Die App ist kostenlos.
+Für einige andere Firmwares gibt es inoffizielle Big-Screen-Versionen. Die Nutzung erfolgt auf eigenes Risiko: Sie
+werden weder von den Firmware-Autoren noch von M-VAVE noch von dieser App unterstützt.
 
-Sie läuft auch auf Macs mit Apple-Chip (M1 oder neuer). Im Mac App Store steht sie unter „iPhone- & iPad-Apps“ mit dem
-Hinweis „Entwickelt für iPad“. Getestet auf einem M2 Pro, per USB und per Bluetooth.
+## Über USB-C spiegeln
 
-## 4. Über Bluetooth spiegeln
+Das FM-1 mit einem USB-C-Kabel an iPhone oder iPad anschließen. Bei Geräten mit Lightning-Anschluss brauchst du
+Apples Lightning-auf-USB-Kamera-Adapter. Die App beginnt von selbst zu spiegeln, Koppeln ist nicht nötig.
+
+## Über Bluetooth spiegeln (nur Weg 2)
 
 1. Am FM-1 **HOME** gedrückt halten und **GLO** drücken. Mit **K1** Bluetooth auf **ON** stellen, mit **K3** die
    BLE-Rolle auf **DEVICE**. Das FM-1 zeigt dann „WAITING FOR DEVICE“.
@@ -61,11 +98,6 @@ ihm verbunden sind.
 kein Fehler: Bluetooth-MIDI ist für kurze Steuerbefehle gedacht und überträgt Bilddaten nur langsam. Der Ton ist davon
 nicht betroffen. Brauchst du beim Spielen oder Programmieren ein Bild ohne Verzögerung, verbinde per USB-C.
 
-## Über USB-C spiegeln
-
-Das FM-1 mit einem USB-C-Kabel an iPhone oder iPad anschließen. Bei Geräten mit Lightning-Anschluss brauchst du
-Apples Lightning-auf-USB-Kamera-Adapter. Die App beginnt von selbst zu spiegeln, Koppeln ist nicht nötig.
-
 ## Funktionen der App
 
 - **Darstellung** (Halbkreis-Symbol): Farbe, Helle Farben, Gelb auf Schwarz, Weiß auf Schwarz oder Schwarz auf Weiß.
@@ -77,9 +109,10 @@ Apples Lightning-auf-USB-Kamera-Adapter. Die App beginnt von selbst zu spiegeln,
 
 ## Wenn kein Bild kommt
 
-- **„Vom FM-1 kommt nichts zurück“**: Die Firmware sendet kein Bild. Gehe die Schritte 1 und 2 durch.
-- **Das FM-1 erscheint nicht in der Bluetooth-Liste**: Ist Bluetooth am FM-1 eingeschaltet (Schritt 4.1)? Läuft eine
-  Firmware ohne Bluetooth-MIDI, verbinde per USB-C.
+- **„Vom FM-1 kommt nichts zurück“**: Die Firmware sendet kein Bild. Nimm eine Firmware aus der Liste bei Weg 1 oder
+  gehe Weg 2 durch.
+- **Das FM-1 erscheint nicht in der Bluetooth-Liste**: Bluetooth gibt es nur mit Weg 2. Ist Bluetooth am FM-1
+  eingeschaltet (siehe „Über Bluetooth spiegeln“, Schritt 1)?
 - **Bluetooth verbindet nicht, vor allem nach einem Firmware-Wechsel**: Das FM-1 aus- und wieder einschalten, in der
   App über das Funk-Symbol neu koppeln und danach oben im Gerätemenü **FM1 Community_BLE** auswählen.
 - **Das Bild bleibt stehen**: auf **Neu laden** tippen.
@@ -97,6 +130,7 @@ Klappt das nicht, vor allem bei neueren FM-1 mit M-VAVE-Logo, nimm **Back to off
 Die App beruht auf [davidpryan/FM1Mirror](https://github.com/davidpryan/FM1Mirror) (MPL-2.0). Dazugekommen sind
 Bluetooth-MIDI, die Darstellungsarten und die Unterstützung für Big Screen.
 
-Big Screen stammt von Patrick (pfkellogg) und seinem Projekt [FM-1 Big Screen](https://aikellogg.com), dem Original mit eigenen Apps für
-Mac, Windows, Linux, Android und iOS. FM-1 Display ist eine davon unabhängige App, die das Big-Screen-Bild anzeigen
-kann. M-VAVE und FM-1 sind Namen von M-VAVE. Diese App ist kein Produkt von M-VAVE.
+Big Screen stammt von Patrick (pfkellogg) und seinem Projekt
+[FM-1 Big Screen](https://github.com/pfkellogg/fm1-mirror), dem Original mit eigenen Apps für Mac, Windows, Linux,
+Android und iOS. FM-1 Display ist eine davon unabhängige App, die das Big-Screen-Bild anzeigen kann. M-VAVE und FM-1
+sind Namen von M-VAVE. Diese App ist kein Produkt von M-VAVE.
