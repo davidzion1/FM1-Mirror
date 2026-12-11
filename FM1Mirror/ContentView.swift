@@ -119,15 +119,29 @@ struct ContentView: View {
         .lineLimit(1)
     }
 
+    /// A menu with its own one-line label: a menu-style Picker wraps a long device name (such as
+    /// "Network Session 1") onto two lines and pushes the icons off the trailing edge of a narrow screen.
     private var devicePicker: some View {
-        Picker("Device", selection: $mirror.selected) {
-            Text("No device").tag(MIDIDevice?.none)
-            ForEach(mirror.devices) { d in
-                (d.destination == nil ? Text("\(d.name) (input only)") : Text(verbatim: d.name)).tag(MIDIDevice?.some(d))
+        Menu {
+            Picker("Device", selection: $mirror.selected) {
+                Text("No device").tag(MIDIDevice?.none)
+                ForEach(mirror.devices) { d in
+                    (d.destination == nil ? Text("\(d.name) (input only)") : Text(verbatim: d.name)).tag(MIDIDevice?.some(d))
+                }
             }
+            .pickerStyle(.inline)
+        } label: {
+            HStack(spacing: 5) {
+                Group {
+                    if let d = mirror.selected { Text(verbatim: d.name) } else { Text("No device") }
+                }
+                .lineLimit(1)
+                .truncationMode(.tail)
+                Image(systemName: "chevron.up.chevron.down").imageScale(.small)
+            }
+            .foregroundStyle(.white)
         }
-        .pickerStyle(.menu)
-        .tint(.white)
+        .accessibilityLabel(Text("Device"))
         .frame(maxWidth: 220, alignment: .leading)
     }
 
