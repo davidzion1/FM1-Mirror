@@ -129,7 +129,7 @@ final class MirrorController: ObservableObject {
             return
         }
         stopDemo()
-        do { try link.connect(dev) } catch { state = .failed("\(dev.name): \(error)"); return }
+        do { try link.connect(dev) } catch { state = .failed("\(dev.label): \(error)"); return }
         screen.clear()
         screen.resync()
         mirrorFrames = 0

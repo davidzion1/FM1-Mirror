@@ -126,14 +126,14 @@ struct ContentView: View {
             Picker("Device", selection: $mirror.selected) {
                 Text("No device").tag(MIDIDevice?.none)
                 ForEach(mirror.devices) { d in
-                    (d.destination == nil ? Text("\(d.name) (input only)") : Text(verbatim: d.name)).tag(MIDIDevice?.some(d))
+                    (d.destination == nil ? Text("\(d.label) (input only)") : Text(verbatim: d.label)).tag(MIDIDevice?.some(d))
                 }
             }
             .pickerStyle(.inline)
         } label: {
             HStack(spacing: 5) {
                 Group {
-                    if let d = mirror.selected { Text(verbatim: d.name) } else { Text("No device") }
+                    if let d = mirror.selected { Text(verbatim: d.label) } else { Text("No device") }
                 }
                 .lineLimit(1)
                 .truncationMode(.tail)

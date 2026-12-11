@@ -11,12 +11,26 @@ public struct MirrorEndpoint: Identifiable, Hashable {
     public let name: String
     public let source: MIDIEndpointRef
     public let destination: MIDIEndpointRef?
+    public var transport: Transport = .other
+
+    public enum Transport: Hashable { case usb, bluetooth, network, other }
 
     /// The FM-1 firmwares name their port after the app ("LOOM-8 FM-1", "FM-1 Midi", "ChoralRoot FM-1", "Felucca");
     /// macOS may also keep an earlier firmware's name for the same USB device.
     public var looksLikeFM1: Bool {
         let n = name.lowercased()
         return n.contains("fm-1") || n.contains("fm1") || n.contains("loom") || n.contains("choralroot") || n.contains("felucca")
+    }
+
+    /// What the app shows. iOS and macOS keep the name a USB device had when first plugged in, so an FM-1 that has
+    /// since got another firmware still says "LOOM-8 FM-1": an FM-1 is shown by how it is connected instead.
+    public var label: String {
+        guard looksLikeFM1 else { return name }
+        switch transport {
+        case .usb: return "FM-1 (USB)"
+        case .bluetooth: return "FM-1 (Bluetooth)"
+        case .network, .other: return name
+        }
     }
 }
 
@@ -91,9 +105,24 @@ public final class MirrorLink {
                     dest = MIDIGetDestination(j); break
                 }
             }
-            out.append(MirrorEndpoint(id: Self.uniqueID(src), name: Self.displayName(src), source: src, destination: dest))
+            var ep = MirrorEndpoint(id: Self.uniqueID(src), name: Self.displayName(src), source: src, destination: dest)
+            ep.transport = Self.transport(entity)
+            out.append(ep)
         }
         return out
+    }
+
+    /// The driver that owns the device: Apple's USB, Bluetooth or network MIDI driver.
+    static func transport(_ entity: MIDIEntityRef) -> MirrorEndpoint.Transport {
+        var device = MIDIDeviceRef()
+        guard entity != 0, MIDIEntityGetDevice(entity, &device) == noErr, device != 0 else { return .other }
+        var cf: Unmanaged<CFString>?
+        guard MIDIObjectGetStringProperty(device, kMIDIPropertyDriverOwner, &cf) == noErr,
+              let owner = (cf?.takeRetainedValue() as String?)?.lowercased() else { return .other }
+        if owner.contains("bluetooth") { return .bluetooth }
+        if owner.contains("usb") { return .usb }
+        if owner.contains("rtp") || owner.contains("network") { return .network }
+        return .other
     }
 
     static func uniqueID(_ e: MIDIEndpointRef) -> MIDIUniqueID {
