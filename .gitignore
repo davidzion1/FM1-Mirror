@@ -4,3 +4,8 @@ xcuserdata/
 DerivedData/
 .build/
 .swiftpm/
+
+# Local material, not part of the repo
+/App Store Connect/
+/Fotos/
+/store-screenshots/
