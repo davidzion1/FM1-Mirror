@@ -22,6 +22,8 @@ struct AboutSheet: View {
                     }
                     .padding(.vertical, 4)
                     Text("Shows the screen of the M-VAVE FM-1 large on iPhone and iPad.")
+                    Text("Works with M-VAVE's Open firmware with Big Screen (USB-C and Bluetooth) and with many firmwares that send their screen by themselves (USB-C). The tested ones are listed in the setup guide.")
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
 
                 Section("Credits") {

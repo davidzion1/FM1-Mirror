@@ -549,12 +549,22 @@
         }
       }
     },
-    "Nothing comes back from the FM-1. Is the Open firmware with Big Screen installed?": {
+    "Nothing comes back from the FM-1. This firmware probably doesn't send its screen; the setup guide lists firmwares that do.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vom FM-1 kommt nichts zurück. Ist die Open-Firmware mit Big Screen installiert?"
+            "value": "Vom FM-1 kommt nichts zurück. Diese Firmware sendet ihr Bild vermutlich nicht. Welche es tun, steht in der Anleitung."
+          }
+        }
+      }
+    },
+    "Works with M-VAVE's Open firmware with Big Screen (USB-C and Bluetooth) and with many firmwares that send their screen by themselves (USB-C). The tested ones are listed in the setup guide.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft mit M-VAVEs Open-Firmware mit Big Screen (USB-C und Bluetooth) und mit vielen Firmwares, die ihr Bild selbst senden (USB-C). Die getesteten stehen in der Anleitung."
           }
         }
       }

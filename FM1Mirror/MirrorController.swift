@@ -140,8 +140,8 @@ final class MirrorController: ObservableObject {
         state = .connecting
         connectedAt = Date()
         ticks = 0
-        link.send(MirrorScreen.request(2))              // both protocols asked: the firmware answers in the one it has
-        link.send(BigScreen.helloAll)
+        outbox.removeAll()
+        enqueue([MirrorScreen.request(2), BigScreen.helloAll])   // both protocols asked: the firmware answers in the one it has
         wire = link.wire
         keepAlive?.invalidate()
         keepAlive = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
@@ -152,8 +152,10 @@ final class MirrorController: ObservableObject {
                 if case .connecting = self.state, Date().timeIntervalSince(self.connectedAt) > 6, self.ticks % 6 == 0 {
                     again = true                          // (asked again: the first may have gone before the device was ready)
                 } else { again = false }
-                if self.proto != .base { link.send(again ? BigScreen.helloAll : BigScreen.hello) }   // Big Screen: once a second
-                if self.proto != .bigScreen, self.ticks % 2 == 0 { link.send(MirrorScreen.request(again ? 2 : 1)) } // fm1-base: every 2 s
+                var out: [[UInt8]] = []
+                if self.proto != .base { out.append(again ? BigScreen.helloAll : BigScreen.hello) }   // Big Screen: once a second
+                if self.proto != .bigScreen, self.ticks % 2 == 0 { out.append(MirrorScreen.request(again ? 2 : 1)) } // fm1-base: every 2 s
+                self.enqueue(out)
                 if self.wire != link.wire { self.wire = link.wire }
             }
         }
@@ -164,6 +166,7 @@ final class MirrorController: ObservableObject {
         if recordingSince != nil { recordingSince = nil; recorder = Recording.Recorder() }   // (half a recording is no demo)
         keepAlive?.invalidate()
         keepAlive = nil
+        outbox.removeAll()
         if let link, link.isConnected {
             if proto != .bigScreen { link.send(MirrorScreen.request(0)) }   // (Big Screen stops by itself without hellos)
             link.disconnect()
@@ -175,8 +178,33 @@ final class MirrorController: ObservableObject {
     func askRefresh() {
         guard let link, link.isConnected else { return }
         screen.resync()
-        if proto != .bigScreen { link.send(MirrorScreen.request(2)) }
-        if proto != .base { link.send(BigScreen.helloAll) }
+        var out: [[UInt8]] = []
+        if proto != .bigScreen { out.append(MirrorScreen.request(2)) }
+        if proto != .base { out.append(BigScreen.helloAll) }
+        enqueue(out)
+    }
+
+    /// Requests go out one at a time, 15 ms apart: some firmwares (ECHOFIELD, JAMTRACK) hold one incoming SysEx at a
+    /// time, so a Big Screen hello right behind an fm1-base request pushed the request out, and the picture stayed
+    /// empty until the FM-1 was restarted (their own companion app waits 12 ms after each message for the same reason).
+    private var outbox: [[UInt8]] = []
+    private var draining = false
+
+    private func enqueue(_ messages: [[UInt8]]) {
+        outbox += messages
+        drain()
+    }
+
+    private func drain() {
+        guard !draining, !outbox.isEmpty else { return }
+        guard let link, link.isConnected else { outbox.removeAll(); return }
+        draining = true
+        link.send(outbox.removeFirst())
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(15))
+            self?.draining = false
+            self?.drain()
+        }
     }
 
     private func handle(_ msg: [UInt8]) {
@@ -194,7 +222,13 @@ final class MirrorController: ObservableObject {
             return
         }
         let r = screen.feed(message: msg)
-        if r.cmd != nil { framesSeen += 1; if proto != .base { proto = .base } }
+        if r.cmd != nil {
+            framesSeen += 1
+            if proto != .base {
+                proto = .base
+                askRefresh()                              // (the whole screen, asked once more now that the protocol is known:
+            }                                             //  a keep-alive alone switches the mirror on but sends only changes)
+        }
         if r.cmd == MirrorCommand.request, let h = screen.hello {
             hello = h
             if h.on, case .connecting = state { state = .mirroring }
@@ -217,7 +251,7 @@ final class MirrorController: ObservableObject {
     var wireNote: String {
         let w = link?.wire ?? wire
         if case .connecting = state, Date().timeIntervalSince(connectedAt) > 4 {
-            if w.packets == 0 { return String(localized: "Nothing comes back from the FM-1. Is the Open firmware with Big Screen installed?") + " " + w.summary }
+            if w.packets == 0 { return String(localized: "Nothing comes back from the FM-1. This firmware probably doesn't send its screen; the setup guide lists firmwares that do.") + " " + w.summary }
             if w.sysex == 0 { return String(localized: "MIDI comes in, but no SysEx: not a mirror.") + " " + w.summary }
             if mirrorFrames == 0 { return String(localized: "SysEx comes in, but not the mirror's: the firmware probably lacks it.") + " " + w.summary }
         }
