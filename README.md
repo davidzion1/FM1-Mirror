@@ -83,7 +83,7 @@ apps for Mac, Windows, Linux, Android and iOS.
 Note: parts of `FM1MirrorKit/Sources/FM1MirrorKit/BigScreen.swift` (the hello constants and the row decoding) match
 `Sources/Codec.swift` of [pfkellogg/fm1-mirror-ios](https://github.com/pfkellogg/fm1-mirror-ios), Copyright (C) 2026
 Patrick F. Kellogg, GPL-3.0-or-later. Patrick F. Kellogg has given permission to use those lines in this app under
-MPL-2.0. An earlier version of this README wrongly said otherwise.
+MPL-2.0.
 
 Big Screen protocol and decoding by Patrick F. Kellogg ([aikellogg.com](https://aikellogg.com)).
 
