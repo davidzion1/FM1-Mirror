@@ -115,6 +115,10 @@ nicht betroffen. Brauchst du beim Spielen oder Programmieren ein Bild ohne Verz�
   eingeschaltet (siehe „Über Bluetooth spiegeln“, Schritt 1)?
 - **Bluetooth verbindet nicht, vor allem nach einem Firmware-Wechsel**: Das FM-1 aus- und wieder einschalten, in der
   App über das Funk-Symbol neu koppeln und danach oben im Gerätemenü **FM1 Community_BLE** auswählen.
+  Hilft das nicht, die alte Kopplung im iPhone löschen: **Einstellungen > Bluetooth**, bei **FM1 Community_BLE** auf
+  das **(i)** tippen und **Dieses Gerät ignorieren** wählen. Danach in der App über das Funk-Symbol neu koppeln und
+  die Kopplungsanfrage mit **Koppeln** bestätigen. Das ist vor allem nötig, wenn die Firmware neu eingespielt wurde:
+  Das FM-1 hat seine Kopplung dann vergessen, das iPhone aber nicht.
 - **Das Bild bleibt stehen**: auf **Neu laden** tippen.
 
 ## Zurück zur Original-Firmware

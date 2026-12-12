@@ -113,6 +113,10 @@ affected. If you need the picture without delay while playing or programming, co
   FM-1 (see "Mirror over Bluetooth", step 1)?
 - **Bluetooth won't connect, especially after a firmware change**: switch the FM-1 off and on again, pair it again
   using the radio-waves icon in the app, then choose **FM1 Community_BLE** in the device menu at the top.
+  If that doesn't help, delete the old pairing on the iPhone: **Settings > Bluetooth**, tap the **(i)** next to
+  **FM1 Community_BLE** and choose **Forget This Device**. Then pair again using the radio-waves icon in the app and
+  confirm the pairing request with **Pair**. This is needed above all after the firmware was flashed again: the FM-1
+  has forgotten the pairing, but the iPhone hasn't.
 - **The picture freezes**: tap **Refresh**.
 
 ## Back to the original firmware
