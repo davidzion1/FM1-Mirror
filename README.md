@@ -22,7 +22,8 @@ An independent app: not made by, endorsed by or affiliated with M-VAVE.
 
 - An FM-1 with a firmware that sends its screen. Two ways (the guide shows both):
   - **Over USB-C:** a firmware that sends its screen by itself. Tested in December 2026: Arctic Scream 2.2.1,
-    Faded Signal 3.7, OberVave 3.8 and Shine On 3.5.2. Firmwares built on
+    ECHOFIELD 0.2.15, Faded Signal 3.7, FRASIL 3.5, JAMTRACK 0.2.3, LOAF BREAKER 0.9.130, Mutable Dreams 2.5,
+    OberVave 3.8, Shine On 3.5.2 and Skiff Atlatl 1.2.5. Firmwares built on
     [fm1-base](https://github.com/charlesvestal/fm1-base) send their screen only if built with its mirror on
     (`mirror = true` in `fm1.toml`); [LOOM-8](https://github.com/charlesvestal/fm1-loom) switched it off in 0.19.
   - **Over USB-C and Bluetooth:** M-VAVE's Open firmware with **Big Screen**.

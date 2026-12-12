@@ -21,14 +21,22 @@ Hinweis „Entwickelt für iPad“. Getestet auf einem M2 Pro, per USB und per B
 
 ## Weg 1: Firmware, die ihr Bild selbst sendet (USB-C)
 
-Diese Firmwares senden ihr Bild ohne Zusatz. Getestet im Dezember 2026:
+Diese Firmwares senden ihr Bild ohne Zusatz, über USB-C. Getestet im Dezember 2026:
 
-| Firmware      | Version | USB-C | Bluetooth |
-|---------------|---------|-------|-----------|
-| Arctic Scream | 2.2.1   | ✓     | nein      |
-| Faded Signal  | 3.7     | ✓     | nein      |
-| OberVave      | 3.8     | ✓     | nein      |
-| Shine On      | 3.5.2   | ✓     | nein      |
+| Firmware       | Version        |
+|----------------|----------------|
+| Arctic Scream  | 2.2.1          |
+| ECHOFIELD ¹    | 0.2.15 (Beta)  |
+| Faded Signal   | 3.7            |
+| FRASIL         | 3.5            |
+| JAMTRACK ¹     | 0.2.3 (Beta)   |
+| LOAF BREAKER   | 0.9.130 (Beta) |
+| Mutable Dreams | 2.5            |
+| OberVave       | 3.8            |
+| Shine On       | 3.5.2          |
+| Skiff Atlatl   | 1.2.5          |
+
+¹ Erst die App öffnen, dann das FM-1 einschalten oder neu starten. Bleibt das Bild leer, auf **Neu laden** tippen.
 
 1. Die Firmware bei [The Firmware Hub](https://thefirmwarehub.com) suchen und so aufspielen, wie es dort beschrieben
    ist (am Mac oder PC, mit Chrome oder Edge). Sichere eigene Sounds vorher.
