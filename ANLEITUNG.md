@@ -26,6 +26,7 @@ Diese Firmwares senden ihr Bild ohne Zusatz, über USB-C. Getestet im Dezember 2
 | Firmware       | Version        |
 |----------------|----------------|
 | Arctic Scream  | 2.2.1          |
+| DUELL          | 1.5.6          |
 | ECHOFIELD      | 0.2.15 (Beta)  |
 | Faded Signal   | 3.7            |
 | FRASIL         | 3.5            |

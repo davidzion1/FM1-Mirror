@@ -26,6 +26,7 @@ These firmwares send their screen without any add-on, over USB-C. Tested in Dece
 | Firmware       | Version        |
 |----------------|----------------|
 | Arctic Scream  | 2.2.1          |
+| DUELL          | 1.5.6          |
 | ECHOFIELD      | 0.2.15 (beta)  |
 | Faded Signal   | 3.7            |
 | FRASIL         | 3.5            |
