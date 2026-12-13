@@ -73,8 +73,8 @@ Core MIDI delivers SysEx as Universal MIDI Packets (SysEx7), reassembled in `UMP
 MPL-2.0. This is a fork of [FM1Mirror](https://github.com/davidpryan/FM1Mirror), Copyright (C) 2026 David Ryan, whose
 mirror format and reference decoder follow [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal
 (MPL-2.0). Big Screen support, Bluetooth, the German translation, the iPhone Duo layouts and the demo recorder:
-Copyright (C) 2026 davidzion1, under the same licence. The first demo is a recorded session of
-[LOOM-8](https://github.com/charlesvestal/fm1-loom) (MPL-2.0).
+Copyright (C) 2026 davidzion1, under the same licence. The bundled demo is a recording by
+davidzion1 from 2026-12-13, played back with the pauses it was recorded with.
 
 **Big Screen** is the original work of Patrick ([pfkellogg](https://github.com/pfkellogg)):
 [FM-1 Big Screen](https://github.com/pfkellogg/fm1-mirror), the project that created the Big Screen protocol and its
