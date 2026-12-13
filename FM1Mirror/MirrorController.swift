@@ -340,7 +340,7 @@ final class MirrorController: ObservableObject {
         soundName = ""
         let timed = messages.contains { Recording.pauseMs($0) != nil }
         demoTask = Task { [weak self] in
-          repeat {                                       // (a recording with pauses plays over and over, as on a shelf)
+          repeat {                                       // (the demo plays over and over, as on a shelf)
             self?.screen.resync()
             for (k, msg) in messages.enumerated() {
                 if Task.isCancelled { return }
@@ -360,8 +360,10 @@ final class MirrorController: ObservableObject {
                     try? await Task.sleep(nanoseconds: 20_000_000)
                 }
             }
-            if timed { try? await Task.sleep(nanoseconds: 1_000_000_000) }
-          } while timed && !Task.isCancelled
+            // The last screen stays a moment, then it starts again. (The first demo, with no pauses, is only a few
+            // seconds long: played once it stood still on its last screen and looked broken.)
+            try? await Task.sleep(nanoseconds: timed ? 1_000_000_000 : 3_000_000_000)
+          } while !Task.isCancelled
         }
     }
 
