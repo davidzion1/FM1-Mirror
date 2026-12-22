@@ -23,19 +23,25 @@ Hinweis „Entwickelt für iPad“. Getestet auf einem M2 Pro, per USB und per B
 
 Diese Firmwares senden ihr Bild ohne Zusatz, über USB-C. Getestet im Dezember 2026:
 
-| Firmware       | Version        |
-|----------------|----------------|
-| Arctic Scream  | 2.2.1          |
-| DUELL          | 1.5.6          |
-| ECHOFIELD      | 0.2.15 (Beta)  |
-| Faded Signal   | 3.7            |
-| FRASIL         | 3.5            |
-| JAMTRACK       | 0.2.3 (Beta)   |
-| LOAF BREAKER   | 0.9.130 (Beta) |
-| Mutable Dreams | 2.5            |
-| OberVave       | 3.8            |
-| Shine On       | 3.5.2          |
-| Skiff Atlatl   | 1.2.5          |
+| Firmware         | Version        |
+|------------------|----------------|
+| Arctic Scream    | 2.2.1          |
+| Bass Something 2 | 0.9.6 (Beta)   |
+| DRONE            | 1.1            |
+| DUELL            | 1.5.6          |
+| ECHOFIELD        | 0.2.15 (Beta)  |
+| Faded Signal     | 3.7            |
+| FOMAJAM          | 0.1.12 (Beta)  |
+| FRASIL           | 3.5            |
+| JAMTRACK         | 0.2.3 (Beta)   |
+| LOAF BREAKER     | 0.9.130 (Beta) |
+| Mutable Dreams   | 2.5            |
+| OberVave         | 3.8            |
+| OFFWORLD         | 0.7.0 (Beta)   |
+| Patchwerk        | 1.0.3          |
+| Polly            | 0.6.5 (Beta)   |
+| Shine On         | 3.5.2          |
+| Skiff Atlatl     | 1.2.5          |
 
 1. Die Firmware bei [The Firmware Hub](https://thefirmwarehub.com) suchen und so aufspielen, wie es dort beschrieben
    ist (am Mac oder PC, mit Chrome oder Edge). Sichere eigene Sounds vorher.
