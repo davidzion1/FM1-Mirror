@@ -36,7 +36,7 @@ These firmwares send their screen without any add-on, over USB-C. Tested in Dece
 | JAMTRACK         | 0.2.3 (beta)   |
 | LOAF BREAKER     | 0.9.130 (beta) |
 | Mutable Dreams   | 2.5            |
-| OberVave         | 3.8            |
+| OberVave         | 3.8, 4.0       |
 | OFFWORLD         | 0.7.0 (beta)   |
 | Patchwerk        | 1.0.3          |
 | Polly            | 0.6.5 (beta)   |

@@ -36,7 +36,7 @@ Diese Firmwares senden ihr Bild ohne Zusatz, über USB-C. Getestet im Dezember 2
 | JAMTRACK         | 0.2.3 (Beta)   |
 | LOAF BREAKER     | 0.9.130 (Beta) |
 | Mutable Dreams   | 2.5            |
-| OberVave         | 3.8            |
+| OberVave         | 3.8, 4.0       |
 | OFFWORLD         | 0.7.0 (Beta)   |
 | Patchwerk        | 1.0.3          |
 | Polly            | 0.6.5 (Beta)   |
