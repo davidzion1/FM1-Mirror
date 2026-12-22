@@ -23,19 +23,25 @@ It also runs on Macs with Apple silicon (M1 or later). In the Mac App Store it i
 
 These firmwares send their screen without any add-on, over USB-C. Tested in December 2026:
 
-| Firmware       | Version        |
-|----------------|----------------|
-| Arctic Scream  | 2.2.1          |
-| DUELL          | 1.5.6          |
-| ECHOFIELD      | 0.2.15 (beta)  |
-| Faded Signal   | 3.7            |
-| FRASIL         | 3.5            |
-| JAMTRACK       | 0.2.3 (beta)   |
-| LOAF BREAKER   | 0.9.130 (beta) |
-| Mutable Dreams | 2.5            |
-| OberVave       | 3.8            |
-| Shine On       | 3.5.2          |
-| Skiff Atlatl   | 1.2.5          |
+| Firmware         | Version        |
+|------------------|----------------|
+| Arctic Scream    | 2.2.1          |
+| Bass Something 2 | 0.9.6 (beta)   |
+| DRONE            | 1.1            |
+| DUELL            | 1.5.6          |
+| ECHOFIELD        | 0.2.15 (beta)  |
+| Faded Signal     | 3.7            |
+| FOMAJAM          | 0.1.12 (beta)  |
+| FRASIL           | 3.5            |
+| JAMTRACK         | 0.2.3 (beta)   |
+| LOAF BREAKER     | 0.9.130 (beta) |
+| Mutable Dreams   | 2.5            |
+| OberVave         | 3.8            |
+| OFFWORLD         | 0.7.0 (beta)   |
+| Patchwerk        | 1.0.3          |
+| Polly            | 0.6.5 (beta)   |
+| Shine On         | 3.5.2          |
+| Skiff Atlatl     | 1.2.5          |
 
 1. Find the firmware at [The Firmware Hub](https://thefirmwarehub.com) and install it as described there (on a Mac or
    PC, in Chrome or Edge). Back up your own sounds first.
