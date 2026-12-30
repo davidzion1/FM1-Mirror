@@ -62,6 +62,9 @@ final class MirrorController: ObservableObject {
     private var userStopped = false
     private var knownDevices: Set<MIDIDevice.ID> = []
     private var demoTask: Task<Void, Never>?
+    /// How much slower than recorded the demo plays: each pause is stretched by this. (The bundled recording changes
+    /// pages quickly; at 1 it is hard to follow.)
+    private static let demoSlowdown = 2.0
     private var lifecycle: [AnyCancellable] = []
 
     init() {
@@ -345,8 +348,8 @@ final class MirrorController: ObservableObject {
             for (k, msg) in messages.enumerated() {
                 if Task.isCancelled { return }
                 guard let self else { return }
-                if let ms = Recording.pauseMs(msg) {      // a recording with its pauses: at the pace it was played
-                    try? await Task.sleep(nanoseconds: UInt64(ms) * 1_000_000)
+                if let ms = Recording.pauseMs(msg) {      // a recording with its pauses: at its pace, slowed down
+                    try? await Task.sleep(nanoseconds: UInt64(Double(ms) * Self.demoSlowdown * 1_000_000))
                     continue
                 }
                 if let b = self.screen.feedBigScreen(message: msg) {
